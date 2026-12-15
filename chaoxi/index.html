@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐台 · 潜岛潮汐表</title>
+<meta name="li:title" content="潮汐台 · 潜岛潮汐表">
+<meta name="li:site" content="潮汐台">
+<meta name="li:site-id" content="chaoxi">
+<meta name="li:summary" content="用水文站调和常数推算岚口港、东碇渔港、白沙湾任意岛历日期的高低潮时刻、潮高曲线、赶海时段与月相。">
+<meta name="li:date" content="2026-12-32">
+<meta name="li:author" content="潜岛水文站">
+<link rel="stylesheet" href="assets/chaoxi.css">
+<link rel="stylesheet" href="../assets/frame.css">
+<script defer src="../assets/frame.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead-line">
+    <header class="masthead">
+      <h1>潮汐台</h1>
+      <span class="tag">潜岛水文站</span>
+    </header>
+  </div>
+
+  <div class="controls">
+    <label for="st">验潮站</label>
+    <select id="st" aria-label="选择验潮站">
+      <option value="lankou">岚口港</option>
+      <option value="dongding">东碇渔港</option>
+      <option value="baisha">白沙湾</option>
+    </select>
+    <label for="yy">日期</label>
+    <select id="yy" aria-label="年"></select>
+    <select id="mm" aria-label="月"></select>
+    <select id="dd" aria-label="日"></select>
+    <button id="btn-today" type="button">今天（岁阑日）</button>
+    <button id="btn-tomorrow" type="button">明天</button>
+    <span class="today-flag" id="flag"></span>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>潮高曲线 · <span id="curve-title"></span></h2>
+      <canvas id="curve" role="img" aria-label="当日潮高曲线"></canvas>
+      <div class="curve-note">纵轴：潮高（cm，相对潮高基准面） · 横轴：岛历时刻 · 虚线为平均海面 Z0</div>
+      <div class="tip" id="dig-tip"></div>
+    </div>
+
+    <div>
+      <div class="panel" style="margin-bottom:18px">
+        <h2>高低潮表</h2>
+        <table class="tides" id="tide-table">
+          <thead><tr><th>类型</th><th>时刻</th><th>潮高</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="tide-range" id="tide-range"></div>
+      </div>
+
+      <div class="panel">
+        <h2>月相</h2>
+        <div class="moon-row">
+          <svg id="moon" width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="月相图"></svg>
+          <div class="moon-meta" id="moon-meta"></div>
+        </div>
+        <div class="moon-note">太阴日比太阳日长约 50 分钟。各站高低潮每天推迟的分钟数并不相同。</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sitefoot">
+    <a href="about.html">数据与算法说明</a>
+    <a href="../index.html">潜搜</a>
+    <span style="margin-left:auto">观测常数署名：韩潮 · 岚口港站</span>
+  </footer>
+</div>
+
+<script src="assets/chaoxi.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.LiTide;
+  var stSel = document.getElementById('st');
+  var yySel = document.getElementById('yy');
+  var mmSel = document.getElementById('mm');
+  var ddSel = document.getElementById('dd');
+  var canvas = document.getElementById('curve');
+  var ctx = canvas.getContext('2d');
+
+  // 年份 2026–2027（岛历）
+  [2026, 2027].forEach(function (y) {
+    var o = document.createElement('option'); o.value = y; o.textContent = y + ' 年';
+    if (y === 2026) o.selected = true;
+    yySel.appendChild(o);
+  });
+  for (var m = 1; m <= 12; m++) {
+    var o2 = document.createElement('option'); o2.value = m; o2.textContent = m + ' 月';
+    if (m === 12) o2.selected = true;
+    mmSel.appendChild(o2);
+  }
+  function fillDays() {
+    var y = +yySel.value, m = +mmSel.value, keep = +ddSel.value;
+    var n = T.daysInMonth(y, m);
+    ddSel.innerHTML = '';
+    for (var d = 1; d <= n; d++) {
+      var o = document.createElement('option');
+      o.value = d;
+      o.textContent = d + ' 日' + (m === 12 && d === 32 ? '（岁阑）' : '');
+      ddSel.appendChild(o);
+    }
+    ddSel.value = keep >= 1 && keep <= n ? keep : n;
+  }
+  fillDays();
+  ddSel.value = 32;
+
+  function currentSerial() {
+    return T.serialFromDate(+yySel.value, +mmSel.value, +ddSel.value);
+  }
+
+  function drawCurve(stationId, serial) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var padL = 46, padR = 12, padT = 14, padB = 26;
+    var vals = [];
+    var stepH = 5 / 60;
+    for (var hh = 0; hh <= 24.0001; hh += stepH) vals.push({ h: hh, v: T.tideAt(stationId, serial, hh) });
+    var minV = Infinity, maxV = -Infinity;
+    vals.forEach(function (p) { if (p.v < minV) minV = p.v; if (p.v > maxV) maxV = p.v; });
+    minV -= 25; maxV += 25;
+    function X(hr) { return padL + (hr / 24) * (w - padL - padR); }
+    function Y(v) { return padT + (1 - (v - minV) / (maxV - minV)) * (h - padT - padB); }
+
+    // 网格与坐标
+    ctx.strokeStyle = '#1e3a55'; ctx.fillStyle = '#8aa4bd';
+    ctx.font = '11px ' + 'Consolas, monospace'; ctx.lineWidth = 1;
+    for (var gx = 0; gx <= 24; gx += 4) {
+      ctx.beginPath(); ctx.moveTo(X(gx), padT); ctx.lineTo(X(gx), h - padB); ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillText((gx < 10 ? '0' : '') + gx + ':00', X(gx), h - padB + 16);
+    }
+    var gridStep = Math.ceil((maxV - minV) / 5 / 25) * 25;
+    for (var gv = Math.ceil(minV / gridStep) * gridStep; gv <= maxV; gv += gridStep) {
+      ctx.beginPath(); ctx.moveTo(padL, Y(gv)); ctx.lineTo(w - padR, Y(gv)); ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(gv)), padL - 6, Y(gv) + 4);
+    }
+    // 平均海面虚线
+    var z0 = T.STATIONS[stationId].z0;
+    ctx.save();
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = '#3d5a75';
+    ctx.beginPath(); ctx.moveTo(padL, Y(z0)); ctx.lineTo(w - padR, Y(z0)); ctx.stroke();
+    ctx.restore();
+
+    // 潮高曲线
+    ctx.beginPath();
+    vals.forEach(function (p, i) {
+      var x = X(p.h), y = Y(p.v);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = '#4cc9c0'; ctx.lineWidth = 2.4;
+    ctx.shadowColor = 'rgba(76,201,192,.45)'; ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    // 曲线下方淡填充
+    ctx.lineTo(X(24), h - padB); ctx.lineTo(X(0), h - padB); ctx.closePath();
+    ctx.fillStyle = 'rgba(76,201,192,.07)'; ctx.fill();
+
+    // 高低潮标记
+    var ex = T.extremes(stationId, serial);
+    ctx.font = '11.5px Consolas, monospace';
+    ex.forEach(function (e) {
+      var x = X(e.hour), y = Y(e.heightCm);
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = e.type === 'high' ? '#4cc9c0' : '#e8b34c'; ctx.fill();
+      ctx.fillStyle = '#dce8f2'; ctx.textAlign = 'center';
+      ctx.fillText(e.time + ' ' + e.heightCm, x, e.type === 'high' ? y - 10 : y + 18);
+    });
+    return ex;
+  }
+
+  function render() {
+    var stationId = stSel.value;
+    var serial = currentSerial();
+    var wd = T.worldDateFromSerial(serial);
+    document.getElementById('curve-title').textContent = T.STATIONS[stationId].name + ' · ' + wd.label;
+    document.getElementById('flag').textContent = serial === T.TODAY_SERIAL ? '◉ 岛历今天' : '';
+
+    var ex = drawCurve(stationId, serial);
+
+    // 高低潮表
+    var tb = document.querySelector('#tide-table tbody');
+    tb.innerHTML = '';
+    ex.forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="' + e.type + '">' + (e.type === 'high' ? '高潮' : '低潮') + '</td><td>' + e.time + '</td><td>' + e.heightCm + ' cm</td>';
+      tb.appendChild(tr);
+    });
+    var highs = ex.filter(function (e) { return e.type === 'high'; });
+    var lows = ex.filter(function (e) { return e.type === 'low'; });
+    var range = (highs.length && lows.length)
+      ? Math.max.apply(null, highs.map(function (e) { return e.heightCm; })) - Math.min.apply(null, lows.map(function (e) { return e.heightCm; }))
+      : 0;
+    document.getElementById('tide-range').textContent = '当日潮差约 ' + range + ' cm' + (range >= 300 ? '（大潮汛，滩涂露得多）' : range <= 180 ? '（小潮汛，赶海收获一般）' : '');
+
+    // 只列白天的低潮参考，验潮站不能给出具体滩口的开放时间。
+    var tip = document.getElementById('dig-tip');
+    var day = lows.filter(e => e.hour >= 7 && e.hour < 17);
+    tip.innerHTML = '<b>赶海参考</b>：' + (day.length
+      ? '白天低潮 ' + day.map(e => e.time).join('、') + '。这是测站预报，潮沟可能先涨。听滩口清场通知，给回程留足时间。'
+      : '07:00 至 17:00 间没有低潮，建议另选一天。');
+
+    // 月相
+    var mp = T.moonPhase(serial);
+    var svg = document.getElementById('moon');
+    var r = 40, cx = 50, cy = 50, f = mp.illum;
+    var rx = r * Math.abs(1 - 2 * f);
+    var outerSweep = mp.waxing ? 1 : 0;
+    var termSweep = (mp.waxing !== (f > 0.5)) ? 1 : 0;
+    var litPath = 'M ' + cx + ' ' + (cy - r) +
+      ' A ' + r + ' ' + r + ' 0 0 ' + outerSweep + ' ' + cx + ' ' + (cy + r) +
+      ' A ' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + termSweep + ' ' + cx + ' ' + (cy - r) + ' Z';
+    svg.innerHTML =
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#16283c" stroke="#2a4a68" stroke-width="1.5"/>' +
+      '<path d="' + litPath + '" fill="#e8e4d4"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#2a4a68" stroke-width="1.5"/>';
+    document.getElementById('moon-meta').innerHTML =
+      '<span class="name">' + mp.name + '</span>' +
+      '照亮 ' + Math.round(f * 100) + '% · 月龄 ' + (mp.age * 29.53).toFixed(1) + ' 天<br>' +
+      (Math.abs(f - 1) < 0.15 ? '望前后，大潮汛' : Math.abs(f) < 0.15 ? '朔前后，大潮汛' : Math.abs(f - 0.5) < 0.12 ? '弦月前后，小潮汛' : '');
+  }
+
+  [stSel, yySel, mmSel, ddSel].forEach(function (el) { el.addEventListener('change', function () { if (el === yySel || el === mmSel) fillDays(); render(); }); });
+  document.getElementById('btn-today').addEventListener('click', function () {
+    yySel.value = 2026; mmSel.value = 12; fillDays(); ddSel.value = 32; render();
+  });
+  document.getElementById('btn-tomorrow').addEventListener('click', function () {
+    var wd = T.worldDateFromSerial(T.TODAY_SERIAL + 1);
+    yySel.value = wd.y; mmSel.value = wd.m; fillDays(); ddSel.value = wd.d; render();
+  });
+  window.addEventListener('resize', render);
+  render();
+})();
+</script>
+</body>
+</html>

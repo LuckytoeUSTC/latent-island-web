@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登记表 · 异常现象登记处</title>
+<meta name="li:title" content="异常现象登记处 · 登记表">
+<meta name="li:site" content="异常现象登记处">
+<meta name="li:site-id" content="registry">
+<meta name="li:summary" content="填写、查阅个人异常现象登记单；按编号、登记日期、状态与摘要关键词检索岚口市公开案卷。">
+<meta name="li:date" content="2026-12-32">
+<meta name="li:author" content="登记处">
+<link rel="stylesheet" href="assets/registry.css">
+<link rel="stylesheet" href="../assets/frame.css">
+<script defer src="../assets/frame.js"></script>
+</head>
+<body>
+
+<header class="site-hd">
+  <div class="wrap hd-in">
+    <div class="hd-logo">
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><rect x="2" y="2" width="26" height="28" rx="1" fill="none" stroke="#23518f" stroke-width="2"/><line x1="8" y1="10" x2="22" y2="10" stroke="#23518f" stroke-width="1.5"/><line x1="8" y1="14" x2="22" y2="14" stroke="#23518f" stroke-width="1.5"/><line x1="8" y1="18" x2="18" y2="18" stroke="#23518f" stroke-width="1.5"/><circle cx="22" cy="23" r="4" fill="none" stroke="#b5343a" stroke-width="1.8"/></svg>
+      <span class="hd-title">异常现象登记处<span class="hd-sub">　岚口市署</span></span>
+    </div>
+    <nav class="hd-nav">
+      <span class="current" aria-current="page">登记表</span>
+      <a href="about.html">办事说明</a>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+<div class="wrap">
+
+<div class="services">
+  <details id="register">
+    <summary>填写登记单</summary>
+    <form id="report" novalidate autocomplete="off">
+      <p>填表日期：2026 年 12 月 32 日。以下各项均须填写。登记单由报告人留存，不列入公开案卷。办理正式登记时，请向窗口出示登记单，另行提供姓名和联系方式。</p>
+      <div class="report-fields">
+        <label>发生日期（岛历）<input id="occurred" type="text" required value="2026-12-32" placeholder="年-月-日"></label>
+        <label>发生时段<input id="period" required maxlength="60" placeholder="如 21 时许，持续约十分钟"></label>
+      </div>
+      <label>发生地点<input id="place" required maxlength="100" placeholder="请注明区、路段及附近标志物"></label>
+      <label>现象描述<textarea id="description" rows="5" required maxlength="2000" placeholder="请分清本人所见和他人转述，说明当时的环境、现象及变化。限 2000 字，请勿填写姓名、门牌或联系方式。"></textarea></label>
+      <p class="error" id="report-error" role="alert"></p>
+      <button type="submit">保存登记单</button>
+    </form>
+  </details>
+  <details id="mine">
+    <summary>我的登记单<span id="saved-count"></span></summary>
+    <p id="saved-info" role="status"></p>
+    <div id="copies"></div>
+  </details>
+</div>
+
+<section class="filter-bar">
+  <h1>公开案卷检索</h1>
+  <div class="filter-row">
+    <label><span>编号</span><input type="text" id="f-id" placeholder="如 0167" autocomplete="off"></label>
+    <label><span>登记日期 从</span><input type="text" placeholder="年-月-日" id="f-date-from" autocomplete="off"></label>
+    <label><span>至</span><input type="text" placeholder="年-月-日" id="f-date-to" autocomplete="off"></label>
+    <label><span>状态</span><select id="f-status">
+      <option value="">全部</option>
+      <option value="已受理">已受理</option>
+      <option value="核查中">核查中</option>
+      <option value="已核查办结">已核查办结</option>
+      <option value="存查">存查</option>
+      <option value="已撤回">已撤回</option>
+      <option value="已转办">已转办</option>
+    </select></label>
+    <label><span>关键词</span><input type="text" id="f-kw" placeholder="事项摘要" autocomplete="off"></label>
+  </div>
+  <p id="range-error" class="error" role="alert"></p>
+  <div class="filter-stats"><span id="stats" role="status"></span><button type="button" id="clear">清除条件</button></div>
+</section>
+
+<div class="rec-table-wrap">
+<table class="rec-table">
+<thead>
+  <tr>
+    <th>案卷编号</th>
+    <th>登记日期</th>
+    <th>事项摘要</th>
+    <th>状态</th>
+    <th>案卷</th>
+  </tr>
+</thead>
+<tbody id="rec-body">
+<tr><td class="col-id">异登字〔2026〕第0167号</td><td class="col-date">2026-12-31</td><td class="col-summary">停电夜间港湾区某小区居民报告窗外出现移动人影，称「有人在楼下走动但听不到脚步声」</td><td><span class="badge badge-checking">核查中</span></td><td class="col-link"><a href="an/2026-0167.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0169号</td><td class="col-date">2026-12-31</td><td class="col-summary">岭下区雾溪路北段多位居民多次报告夜间空气中出现异常化学气味，持续约半小时后消散</td><td><span class="badge badge-filed">存查</span></td><td class="col-link"><a href="an/2026-0169.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0158号</td><td class="col-date">2026-06-05</td><td class="col-summary">白沙区居民林某某报告：往返沧屿期间数次感觉日期对不上，怀疑时间缺失</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0158.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0147号</td><td class="col-date">2026-05-20</td><td class="col-summary">白沙湾多名居民及游客先后报告：夜间海面上出现异常移动的蓝白色光团，持续约二十分钟后消失</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0147.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0142号</td><td class="col-date">2026-05-15</td><td class="col-summary">白沙区某小区住户一家三口报告「三方做了内容高度相似的同一个梦」，称梦境涉及同一场景与事件</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0142.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0127号</td><td class="col-date">2026-04-15</td><td class="col-summary">港湾区新港片区多户居民反映：连续数日深夜至凌晨听到低频嗡鸣声，来源不明，影响睡眠</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0127.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0104号</td><td class="col-date">2026-04-02</td><td class="col-summary">岭下区云脊山北麓住户冯某某报告家中物品频繁自行改变位置，夜间尤为明显</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0104.html">查阅案卷</a></td></tr>
+<tr><td class="col-id">异登字〔2026〕第0083号</td><td class="col-date">2026-03-08</td><td class="col-summary">环岛公路S203蟹钳岬段有驾车者报告「路面被海水淹没消失」，称当时正值午后，能见度良好</td><td><span class="badge badge-closed">已核查办结</span></td><td class="col-link"><a href="an/2026-0083.html">查阅案卷</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="no-results" id="no-res" hidden>未查到符合条件的公开案卷。请核对编号或调整检索条件。</div>
+
+</div>
+</main>
+
+<footer class="site-ft">
+  <div class="wrap ft-in">
+    <a href="../index.html">潜搜</a>
+    <span class="ft-copy">异常现象登记处 · 岚口市署</span>
+  </div>
+</footer>
+
+<script src="assets/registry.js"></script>
+
+</body>
+</html>

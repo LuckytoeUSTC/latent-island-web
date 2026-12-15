@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七只冷柜和一张我不肯签字的表 · 灯下</title>
+<meta name="li:title" content="七只冷柜和一张我不肯签字的表">
+<meta name="li:site" content="灯下">
+<meta name="li:site-id" content="dengxia">
+<meta name="li:summary" content="二十一张交叉表全对，七只冷柜一起坏的机会还能从 1/128 涨到 1/8。理赔那边问，坏到四只就得雇车，那车钱要多留多少？">
+<meta name="li:date" content="2026-10-14">
+<meta name="li:author" content="方叙白">
+<link rel="stylesheet" href="../assets/dengxia.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="col">
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回灯下</a>
+  </div>
+</div>
+
+<header class="col article-head">
+  <div class="kicker">专栏 · 反例簿</div>
+  <h1>七只冷柜和一张我不肯签字的表</h1>
+  <div class="article-meta">
+    <span>方叙白</span>
+    <span class="sep">|</span><span>2026-10-14</span>
+    <span class="sep">|</span><span>约 4 分钟</span>
+    <span class="sep">|</span><span>前精算师 · 白沙区</span>
+  </div>
+</header>
+
+<main class="col article-body">
+<p>我在精算部有几年专门做一件很招人烦的事。人家写好了报告，说「各项损失相互独立」，我拿铅笔把「相互」两个字圈起来，问，凭什么？</p>
+  <p>有一回同事抱了一叠纸来找我。每两个项目做一张交叉表，几十张，摊了小半张会议桌。他说你一对一对验，验出哪一对有毛病我重做。我说我全认，你收回去吧。这下真把人得罪了。</p>
+  <p>当场我只给他凑得出三项。他说，方某，你拿三张表变戏法倒容易。我回去又凑了七项，二十一张表，后来带新人用过几回。倒没再拿给他看。人家等我签的是当天的报告。</p>
+  <h2>先把字签在哪儿说清楚</h2><p>有七只冷柜。一天之内，坏的记 1，没坏的记 0。每一只坏的概率都是一半。先别嫌这冷柜差，我怕分数难看，特意挑的。</p>
+  <p>任挑两只，四种情形 00、01、10、11 的概率各占四分之一。这件事我也认，一点抽样误差都没有，给你的是货真价实的概率。</p>
+  <p>问，七只一起坏的概率是多少？</p>
+  <p>要是七只相互独立，当然是 (1/2)⁷ = 1/128。可惜我只在上面两段话底下签了字。按那两段话，这个概率能大到 1/8。差了十六倍。</p>
+  <h2>我来当一回修冷柜的</h2><p>请掏三枚硬币出来。公平的，互相独立。正面记 1，背面记 0，依次记作 a、b、c。造七个数：</p>
+  <blockquote>a，b，c，a+b，a+c，b+c，a+b+c。</blockquote><p>每个数，偶数就让相应的冷柜坏，奇数就让它好。比方掷了个 101，七个数依次是 1、0、1、1、2、1、2，坏的是第二、五、七只。再掷一个试试。</p>
+  <p>我得交代，怎么保证任意两只都能过那张交叉表。拿第四只和第七只来说，一只看 a+b，另一只看 a+b+c。先把 a+b 的奇偶告诉你，手里还剩一枚没动过的 c。它掷哪面，第七只就往哪边翻，仍旧一半对一半。</p>
+  <p>换任何两只都一样。两道算式用的硬币名单不同，总能找到一枚只在其中一道里出现的硬币。把它扣在手心里，先掷其余两枚。不含这枚的那道算式已经定了奇偶（定下来之前，奇偶各一半，因为至少有一枚公平硬币参与）。摊开手心，另一道才定。四格填完。二十一张表，一张也不用重做。</p>
+  <p>可要七只一起坏，前三只就把条件交代完了，非得 000 不可。掷出 000，后面四只自动全坏。八种等可能的掷法，独这一种。</p>
+  <h2>还缺一张什么表</h2><p>横头写零到七，底下填天数。每晚打烊数一回，今天坏几只，就在哪一栏底下记一笔。照我的办法，八栏里有六栏，记一辈子也是白的。</p>
+  <p>只要不是 000，就挑一枚掷出 1 的硬币，譬如是 b。把上面七道算式前面添一道空算式，值为 0。现在有八道。把不带 b 的和添上 b 的两两配对，空的配 b，a 配 a+b，依此类推。每对里恰好一个偶数。去掉开头凑数的那个 0，剩三个偶数。</p>
+  <p>所以八种掷法，有七种坏三只，剩下一种坏七只。四只、五只、六只，一回也轮不上。</p>
+  <p>我当年带新人，还喜欢让他算一下平均数和方差。报上来，平均坏 3.5 只，方差 1.75。打开另一个文件，里面是七只各坏各的、真正相互独立的冷柜。平均坏 3.5 只，方差 1.75。新人常常回去查自己是不是把同一列选了两遍。</p>
+  <p>没有选错。总数平方展开，除了各项自己乘自己，只剩两两相乘。你给我那一叠纸，算到方差为止，绰绰有余。</p>
+  <p>有位做理赔的同事听到这里，问了一个我特别喜欢的问题。他说，一天坏三只以内，他带三个徒弟骑车出去就行。要是坏了四只以上，得另雇一辆车。按我的算法，叫车的日子究竟是多了还是少了？少了。七只各坏各的，坏四只以上和坏三只以内恰好对半开（把好坏全颠倒过来就知道了）。换了我的办法，八回里只摊上一回。亏得我没跟他说，往后凡是大事故都要多十六倍。</p>
+  <p>还有个便宜可捡。设坏的总数是 X。刚才算得 E[(X−3)²] = 1.75 + 0.5² = 2。七只全坏那天，括号的平方等于 16，其余日子再怎么也不会小于零。所以 16 × P(X=7) ≤ 2。前面那个 1/8，确实已经大到头了。</p>
+  <p>翻出旧稿看，我在「相互」旁边另写了两个字，「两两」。现在想想，如果同事拿来的真是从往年记录里抄出来的表，我连这两个字也不肯签。我只肯写「这批记录里，没看出哪一对有毛病」。字多了点，倒够他原来留给我签名的那个空格。</p>
+</main>
+
+<footer class="col article-foot">
+  <div class="light-row">
+    <button class="btn-light" id="like-btn" data-slug="qizhi-lenggui" type="button" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6C5.2 5.6 6 4.8 7 1z" fill="currentColor"/></svg>
+      <span id="like-label">点亮</span> · <span class="cnt" id="like-count">33</span>
+    </button>
+  </div>
+
+  <div class="author-card">
+    <div class="avatar">方</div>
+    <div class="ac-body">
+      <a class="ac-name" href="../u/fangxubai.html">方叙白</a>
+      <div class="ac-role">41 岁 · 前精算师 · 白沙区 · 专栏「反例簿」</div>
+      <p class="ac-why">给「显然」二字立档案。一个反例杀死一个命题，顺便记下直觉是怎么走偏的。</p>
+    </div>
+    <button class="btn-follow" id="follow-btn" data-slug="fangxubai" type="button">关注</button>
+  </div>
+
+
+  <nav class="pager">
+    <div class="prev"><span class="dir">上一篇</span><a href="qiandao-diming.html">潜岛地名考——修《岛志·地名卷》的一页底稿</a></div>
+    <div class="next"><span class="dir">下一篇</span><a href="qipu-jiaozhu.html">一步错了四十年——1963 年林周之局第 27 手校注</a></div>
+  </nav>
+</footer>
+
+<div class="col">
+  <div class="site-footer">
+    <div class="lamp-line">灯下 · 把话说完，再关灯。</div>
+    <div class="links"><a href="../about.html">关于灯下</a></div>
+    <div class="links"><a href="../../index.html">潜搜</a></div>
+  </div>
+</div>
+
+<script src="../assets/reading.js"></script>
+</body>
+</html>

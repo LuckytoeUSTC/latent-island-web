@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么岛上宽带比大陆那边又慢又贵？ · 知渊</title>
+<meta name="li:title" content="为什么岛上宽带比大陆那边又慢又贵？">
+<meta name="li:site" content="知渊">
+<meta name="li:site-id" content="zhiyuan">
+<meta name="li:summary" content="陈砚秋拆解岛上宽带又慢又贵的三层结构：唯一海缆光纤出口无备份、出口容量与国际出口分摊让时延雪上加霜、零售端多家运营商共用同一上游导致竞价是表演；并给出微波备份、桥位附挂光缆、缓存节点本岛化三条出路。渡轮船员阿缺补充船上信号更惨的一手体验。">
+<meta name="li:date" content="2026-12-31">
+<meta name="li:author" content="屿生">
+<link rel="stylesheet" href="../assets/zhiyuan.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="../index.html" aria-label="知渊首页">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#0f7a5f"></rect><path d="M6 10.2c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0M6 14.7c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0M6 19.2c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
+      知渊
+    </a>
+    <nav class="topnav">
+      <a href="../about.html">社区规则</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page-single">
+
+  <section class="card q-head">
+    <h1>为什么岛上宽带比大陆那边又慢又贵？</h1>
+    <div class="q-meta">468,912 次浏览 · 761 人关注 · 2 个回答 · 提问于 2026-12-31 14:12</div>
+    <div class="q-detail">
+      <p>我妈刚把宽带账单拍过来了。家里 <strong>300M、159 一个月</strong>。同样的钱，沧屿市区能办到 1000M。我在宿舍用 500M 的校园网，下个课程视频不到一分钟；跟我妈视频，她说全楼都在骂卡。</p>
+      <p>我知道这两样没法直接比，尤其昨天还停过电。可我暑假回家时也卡。昨晚我问了电的事，今天看陈老师说光纤跟电走的同一条路，又想起这张账单。</p>
+      <p>岛上宽带为什么<strong>又慢、又贵</strong>？是技术不行，是生意结构，还是纯粹没人管？求真正懂这行的来答，最好能把「慢」和「贵」分开讲。</p>
+      <div class="asker">提问人：<strong>屿生</strong>（沧屿大学大二 · 潜岛人）</div>
+    </div>
+    <div class="q-actions"><button class="good-btn" type="button" data-good-id="q1005" data-base="864">好问题 <span class="cnt">864</span></button></div>
+  </section>
+
+  <div class="answers-head"><b>2 个回答</b> · 按发布时间</div>
+
+  <!-- 回答 1：陈砚秋 -->
+  <article class="answer card" id="a1005-1" data-vote-id="a1005-1" data-base-up="1338">
+    <div class="ans-head">
+      <span class="avatar">砚</span>
+      <div>
+        <div class="aname">陈砚秋</div>
+        <div class="sig">水利工程师 · 参与过岛陆海缆综合工程可研</div>
+      </div>
+    </div>
+    <div class="ans-body">
+      <p>这个问题和<a href="1001.html">「12·30 为什么全岛停电」</a>是同一道题的两个问法：电的结构性原因是那条缆，网的结构性原因还是那条缆。慢和贵要分开讲，我按三层拆。</p>
+
+      <h3>一、唯一出口：先是「断」的风险，再是「慢」的问题</h3>
+      <p>2021 年岛陆海缆综合工程之前，全岛出网靠微波接力加卫星信道，总带宽小得可怜，按兆计费。海缆通车后带宽上了一个量级，但结构没变——<strong>全岛至今只有这一个光纤出口，没有第二条路</strong>。30 日那晚光纤跟输电线路同缆同沟一起断，全岛网络归零，就是这个结构交出的答卷。</p>
+      <p>单出口意味着：任何一次检修、任何一个接头故障，代价都是全岛级。容量冗余没有备用路径兜底，晚高峰只能硬扛。</p>
+
+      <h3>二、为什么慢：分摊链条，一层压一层</h3>
+      <p>第一层，<strong>本岛分摊</strong>。全岛出口总容量按零售口径大约是数百 G 的量级，34 万人、约 13 万户共享。晚高峰七八点钟，视频、游戏、下载一起上，户均实际能分到多少，一除就知道——你办的「300M」是入户线速，不是出口保障，这两件事运营商从不主动跟你讲清楚。</p>
+      <p>第二层，<strong>跨海与骨干</strong>。岛上流量要先过海到沧屿侧登陆站，再进骨干网。出省内容多绕一跳，时延天然比沧屿市区高。</p>
+      <p>第三层，<strong>国际方向</strong>。访问境外站点和服务，流量要走大陆的国际出口，而国际出口容量本身就是靠国际海缆系统分摊的，结算贵、配额紧。同样一个境外网课视频，岛内用户比大陆用户多一到两跳、多一层分摊，卡顿和时延一起恶化。你妈视频卡，不全是岛的锅，但岛的这几层锅一层都跑不掉。</p>
+
+      <h3>三、为什么贵：上游垄断，零售竞价是表演</h3>
+      <p>岛上零售端看着热闹——宽带运营商、移动运营商、广电网络都在打广告。但翻开批发结构，它们的出岛上游指向<strong>同一条海缆</strong>。上游只有一个卖家时，下游的价格战只能在赠品和捆绑里打转：送路由器、送视频会员、话费宽带捆绑，唯独基础资费降不动，因为成本地板是批发价钉死的。</p>
+      <p>街面上的价钱摆在这里：岛上 300M 包月 159 元；一水之隔的沧屿市区，1000M 包月 99 元。差价的大头是传输与批发成本，小头才是「岛内市场小、摊薄难」。企业专线更狠，按批发价目表逐级加价——做民宿的朋友可以对照一下自己的账单。</p>
+
+      <h3>四、有没有解</h3>
+      <ol>
+        <li><strong>第二出口</strong>。微波备份当年在可研方案里有，为预算砍掉了（12·30 那题里我提过同一件事）。微波容量不大，但够「保命」：主缆故障时至少让政务、医院、基站回传活着。</li>
+        <li><strong>桥位附挂</strong>。大桥环评正在公示，桥廊是否预留电力与光缆通道，是公示意见里最值得问的问题之一——桥若成，第二出口的成本能砍一大截。</li>
+        <li><strong>缓存下岛</strong>。把热门内容的缓存节点部署到本岛，晚高峰的视频流量大头根本不必出岛。这是三条里最便宜、最快见效的，技术上没有任何障碍，缺的只是有人把它当正经事立项。</li>
+        <li>至于有人问低轨卫星宽带能不能救——能救「断」，救不了「贵」。终端费和容量费摆在那儿，那是给渔船和应急用的补丁，不是给 13 万户用的方案。</li>
+      </ol>
+      <p>32 日补：另有一篇谈海缆和备用路由的，<a href="../../dengxia/p/haidi-hailan.html">《海底电缆：岛的阿喀琉斯之踵》</a>。里面讲的是线路，零售宽带的价格还得另算。</p>
+      <p style="font-size:13px;color:#8a919a">（编辑于 2026-12-32：应评论区追问，补写「缓存下岛」与低轨卫星两条；企业专线定价一段补了口径说明。）</p>
+    </div>
+    <div class="ans-foot">
+      <span class="ans-date">发布于 2026-12-31 · 编辑于 2026-12-32</span>
+    </div>
+    <div class="comments" hidden>
+      <ul class="cmt-list">
+        <li><span class="who">屿生</span>所以第二出口从 2021 年「砍掉」到现在，还停在「研究」两个字上？<span class="cd">2026-12-31</span></li>
+        <li class="reply"><span class="who">陈砚秋</span>（作者）：微波备份当年为预算砍掉，12·30 是这个决定交出的最贵的一堂课。现在「研究」重新排上了桌面，就看下一次预算评审还砍不砍。<span class="cd">2026-12-31</span></li>
+        <li><span class="who">谢贝壳</span>我民宿宽带 300M、159 一个月，客人视频开会卡了就投诉，我只能道歉加送紫菜。看完这楼我才知道该骂的不是客服，是批发结构。<span class="cd">2026-12-31</span></li>
+        <li><span class="who">文理不知道</span>懂了，12·30 那晚全岛只能听电台，就是这个「单出口」的预览版，还是强制观看的那种。<span class="cd">2026-12-32</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 回答 2：阿缺 -->
+  <article class="answer card" id="a1005-2" data-vote-id="a1005-2" data-base-up="402">
+    <div class="ans-head">
+      <span class="avatar">缺</span>
+      <div>
+        <div class="aname">阿缺</div>
+        <div class="sig">潜航渡轮船员 · 业余摄影</div>
+      </div>
+    </div>
+    <div class="ans-body">
+      <p>楼上把结构讲透了。我补充一个更惨的对照组：<strong>船上</strong>。</p>
+      <p>离港三海里内，手机还剩一两格，能刷字，别想刷视频。海峡中间那段，基本告别——海面上没有基站，信号是个传说。船上的卫星通导终端按分钟计费，只走公务：报位、调度、应急。船员私人？想都别想，一分钟的钱够食堂加两个菜。</p>
+      <p>黄昏从驾驶台往外看，主岛轮廓压成一条黑线，云脊山方向基站的红色航空灯亮着。手机右上角：无服务。灯亮着，信号不在——这个画面我拍了三年。</p>
+      <p>冬季时刻表 4 班，末班 18:30 离港，回程天就黑透了。船员休息舱里，不跑船的人刷手机，跑船的人看海。30 号那晚船靠老港，岸上全岛失电，船上自己的发电机还亮着，可全港没有信号——灯下黑反过来，黑里有灯，想给家里打个电话，打不通。</p>
+      <p>岛上嫌网慢的朋友，坐一趟末班船试试。岛上的「慢」，到了海面上叫「无」。</p>
+    </div>
+    <div class="ans-foot">
+      <span class="ans-date">发布于 2026-12-32</span>
+    </div>
+    <div class="comments" hidden>
+      <ul class="cmt-list">
+        <li><span class="who">船员家属</span>我家那位也跑这条线。船上的卫星按分钟算钱，他打回来从没超过十分钟，说多了心疼。这楼是实话。<span class="cd">2026-12-32</span></li>
+        <li><span class="who">屿生</span>原来望得见那盏红灯还得等。我每次都是看见它就给家里发「快到了」，下船才发现旁边一个红叹号。<span class="cd">2026-12-32</span></li>
+      </ul>
+    </div>
+  </article>
+
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a href="../../index.html">潜搜</a>
+    <div class="footer-slogan">知渊 · 认真问，好好答</div>
+  </div>
+</footer>
+<script src="../assets/community.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据与算法说明 · 潮汐台</title>
+<meta name="li:title" content="潮汐台 · 数据与算法说明">
+<meta name="li:site" content="潮汐台">
+<meta name="li:site-id" content="chaoxi">
+<meta name="li:summary" content="潮汐台的调和常数来源、五分潮叠加公式、岛历 12 月 32 天与潮汐每天推迟 50 分钟的关系，以及航行免责说明。">
+<meta name="li:date" content="2026-12-32">
+<meta name="li:author" content="韩潮">
+<link rel="stylesheet" href="assets/chaoxi.css">
+<link rel="stylesheet" href="../assets/frame.css">
+<script defer src="../assets/frame.js"></script>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="masthead-line">
+    <header class="masthead">
+      <h1>数据与算法说明</h1>
+      <span class="tag">潮汐台 · 岚口港站 韩潮 撰</span>
+    </header>
+  </div>
+
+  <h2>数据从哪来</h2>
+  <p>本站使用的调和常数，来自潜岛水文站岚口港、东碇渔港、白沙湾三处验潮站 2019–2024 年逐时潮位观测的调和分析结果。常数一旦分析完成就是固定值，不随天气实时变化。潮汐表只给出天文潮推算值。风暴增水、气压骤变会让实际潮位偏离推算值半米上下，台风天别信任何计算器，包括这台。</p>
+
+  <h2>怎么算</h2>
+  <p>潮位是若干周期分潮的叠加：</p>
+  <p><code>h(t) = Z0 + Σ Aᵢ · cos(ωᵢ·t − φᵢ)</code></p>
+  <p>其中 t 为连续小时数，Z0 为平均海面（潮高基准面以上，cm），本站取五个主要分潮：M2（太阴主半日）、S2（太阳主半日）、N2（太阴椭圆半日）、K1、O1（两个全日分潮）。各站常数如下：</p>
+  <table class="cons">
+    <thead><tr><th>验潮站</th><th>Z0</th><th>M2 A/φ</th><th>S2 A/φ</th><th>N2 A/φ</th><th>K1 A/φ</th><th>O1 A/φ</th></tr></thead>
+    <tbody>
+      <tr><td>岚口港</td><td>200</td><td>115 / 346°</td><td>42 / 251°</td><td>9 / 26°</td><td>10 / 332°</td><td>7 / 13°</td></tr>
+      <tr><td>东碇渔港</td><td>196</td><td>112 / 334°</td><td>40 / 239°</td><td>9 / 15°</td><td>10 / 326°</td><td>7 / 8°</td></tr>
+      <tr><td>白沙湾</td><td>210</td><td>120 / 257°</td><td>44 / 146°</td><td>8 / 305°</td><td>5 / 288°</td><td>4 / 332°</td></tr>
+    </tbody>
+  </table>
+  <p>高低潮时刻用 1 分钟步长扫描当日曲线取局部极值，够赶海和钓矶用了；要精确到分钟的航海用途，请以水文站正式潮汐表为准。月相按朔望月 29.530588853 天推算，并以岛历岁阑日（2026-12-32）恰为「望」（满月）为基准锚定——这也是为什么岁阑日是大潮：朔望时太阳与月球引潮力同向叠加，潮差最大。页面上那点朔望弦对应大潮小潮的提示就是这么来的。</p>
+
+  <h2>晚五十分钟，怎么会多出一天？</h2>
+  <p>只看 M2，一次高潮到下一次约 12 小时 25 分，两次合起来比一天多约 50 分钟。站上还要加另外四项。例如岚口港，12 月 31 日晚高潮 19:42，次日 20:21，只差 39 分钟。连抄一周就看得出，拿一个固定数往后排，越排越偏。</p>
+  <p>五十分钟也攒不出一个岁阑日。1923 年渔业公会编《潮历》，给冬汛结账单留了一页，1953 年岛务署才承认这个日子。原话我抄在灯下的<a href="../dengxia/p/weishenme-you-suilanri.html">《为什么潜岛有 12 月 32 日》</a>。想拿两行潮高判断滩涂露不露，知渊有个<a href="../zhiyuan/q/1004.html">白沙湾的例子</a>。</p>
+
+  <h2>免责与边界</h2>
+  <ul>
+    <li>本站推算的是天文潮，不含风暴增水与径流影响；实际作业请以潜岛水文站发布的正式公报为准。</li>
+    <li>岛历映射为连续日序号（2000 年 1 月 1 日为第 0 天，12 月按 32 天累计），岁阑日在计算上就是普通的一天，潮水不过节。</li>
+    
+  </ul>
+
+  <footer style="margin-top:26px"><a href="index.html">← 回到潮汐台</a> · <a href="../index.html">潜搜</a></footer>
+</div>
+</body>
+</html>

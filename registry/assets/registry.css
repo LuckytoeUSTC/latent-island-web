@@ -1,0 +1,280 @@
+/* 异常现象登记处 · registry.css —— 政务蓝、纸白底、方角表格、公文段式 */
+
+:root{
+  --bg:#f8f9fa;
+  --paper:#ffffff;
+  --ink:#1a1a1a;
+  --ink-soft:#555;
+  --ink-faint:#888;
+  --gov-blue:#23518f;
+  --gov-blue-deep:#1a3d6b;
+  --gov-blue-light:#e8f0f8;
+  --gov-blue-wash:#f3f7fb;
+  --seal-red:#b5343a;
+  --seal-red-light:#fdf0f0;
+  --line:#d0d4d8;
+  --line-soft:#e5e7ea;
+  --status-received:#3b6e9e;
+  --status-checking:#b3822b;
+  --status-closed:#3b752d;
+  --status-filed:#6b5e3b;
+  --status-withdrawn:#8c6c6c;
+  --status-transferred:#5c4b8c;
+  --mono:SF Mono,"Cascadia Code","Consolas","SimHei",monospace;
+  --sans:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px;font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── header ── */
+.site-hd{
+  background:var(--paper);
+  border-bottom:3px solid var(--gov-blue);
+  padding:16px 0;
+  position:sticky;top:0;z-index:10;
+}
+.hd-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hd-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gov-blue-deep)}
+.hd-logo svg{flex-shrink:0}
+.hd-title{font-size:1.15rem;font-weight:700;letter-spacing:.03em}
+.hd-sub{font-size:.78rem;color:var(--ink-soft);font-weight:400;letter-spacing:.05em}
+.hd-nav{display:flex;gap:0;margin-left:auto}
+.hd-nav a,.hd-nav .current{
+  display:inline-block;padding:6px 18px;
+  font-size:.88rem;color:var(--gov-blue);text-decoration:none;
+  border:1px solid var(--gov-blue);border-radius:0;
+  transition:background .15s;
+}
+.hd-nav :first-child{border-right:none}
+.hd-nav a:hover,.hd-nav .current{background:var(--gov-blue);color:#fff}
+
+/* ── main ── */
+.site-main{padding:28px 0 48px}
+.services{margin-bottom:20px;background:var(--paper);border:1px solid var(--line)}
+.services:not(:has(details[open])){display:grid;grid-template-columns:1fr 1fr}
+.services:not(:has(details[open]))>details+details{border-top:0;border-left:1px solid var(--line)}
+.services summary{padding:10px 20px;color:var(--gov-blue);cursor:pointer;font-weight:600}
+.services details+details{border-top:1px solid var(--line-soft)}
+.services summary:hover,.services details[open]>summary{background:var(--gov-blue-wash)}
+.services form,#copies details{padding:0 20px 16px}
+.services p{font-size:.9rem;margin:12px 0;color:var(--ink-soft)}
+#saved-info{margin:12px 20px}
+#copies{overflow-wrap:anywhere}
+#copies summary{padding:10px 0;font-weight:400}
+#copies p{white-space:pre-wrap;color:var(--ink)}
+#copies button+button{margin-left:10px}
+.report-fields{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.services label{display:block;font-size:.9rem;margin-bottom:12px;min-width:0}
+.services input,.services textarea{padding:8px;width:100%;display:block;font:inherit;border:1px solid var(--line);margin-top:4px;resize:vertical}
+button{font:inherit;cursor:pointer;font-size:.88rem;min-height:44px;padding:6px 14px;border:1px solid var(--gov-blue);background:var(--paper);color:var(--gov-blue)}
+button:hover,button[type="submit"]{color:#fff;background:var(--gov-blue)}
+button[type="submit"]:hover{background:var(--gov-blue-deep)}
+:focus-visible{outline:2px solid var(--gov-blue-deep);outline-offset:2px}
+p.error{color:var(--seal-red);font-size:.88rem;margin:8px 0}
+.error:empty{display:none}
+
+/* ── filter section ── */
+.filter-bar{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:16px 20px;
+  margin-bottom:20px;
+}
+.filter-bar h1{font-size:.95rem;font-weight:600;color:var(--gov-blue-deep);margin-bottom:12px}
+.filter-row{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);gap:10px 20px;
+}
+.filter-row label{font-size:.8rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px}
+.filter-row label span{font-weight:500}
+.filter-row input,.filter-row select{
+  font-family:var(--sans);font-size:.85rem;
+  padding:5px 8px;border:1px solid var(--line);
+  border-radius:0;background:var(--paper);color:var(--ink);
+  min-width:0;width:100%;
+}
+.filter-row input:focus,.filter-row select:focus{outline:2px solid var(--gov-blue-light);border-color:var(--gov-blue)}
+.filter-stats{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:.82rem;color:var(--ink-soft);
+  padding-top:10px;margin-top:6px;border-top:1px solid var(--line-soft);
+}
+@media(min-width:761px){#clear{min-height:30px;padding:3px 12px}}
+
+/* ── record table ── */
+.rec-table-wrap{overflow-x:auto}
+.rec-table{
+  width:100%;border-collapse:collapse;
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.rec-table thead{background:var(--gov-blue-wash)}
+.rec-table th{
+  padding:10px 12px;font-size:.82rem;font-weight:600;
+  color:var(--gov-blue-deep);text-align:left;
+  border-bottom:2px solid var(--gov-blue);
+  white-space:nowrap;
+}
+.rec-table td{
+  padding:10px 12px;font-size:.84rem;
+  border-bottom:1px solid var(--line-soft);
+  vertical-align:top;
+}
+.rec-table tbody tr:hover{background:var(--gov-blue-wash)}
+.rec-table .col-id{font-family:var(--mono);font-size:.82rem;white-space:nowrap;color:var(--gov-blue-deep)}
+.rec-table .col-date{white-space:nowrap;font-size:.82rem;color:var(--ink-soft)}
+.rec-table .col-summary{max-width:260px}
+.rec-table .col-link a{
+  color:var(--gov-blue);text-decoration:none;
+  font-size:.82rem;white-space:nowrap;
+}
+.rec-table .col-link a:hover{text-decoration:underline}
+
+/* ── status badges ── */
+.badge{
+  display:inline-block;padding:2px 8px;font-size:.76rem;white-space:nowrap;
+  border:1px solid;font-weight:500;
+}
+.badge-received{color:var(--status-received);border-color:var(--status-received);background:#f0f6fc}
+.badge-checking{color:var(--status-checking);border-color:var(--status-checking);background:#fdf8f0}
+.badge-closed{color:var(--status-closed);border-color:var(--status-closed);background:#f2f8ee}
+.badge-filed{color:var(--status-filed);border-color:var(--status-filed);background:#faf8f2}
+.badge-withdrawn{color:var(--status-withdrawn);border-color:var(--status-withdrawn);background:#faf5f5}
+.badge-transferred{color:var(--status-transferred);border-color:var(--status-transferred);background:#f6f4fa}
+
+/* ── page content (about, case pages) ── */
+.page-single{max-width:740px;margin:0 auto}
+.page-single h1{
+  font-size:1.35rem;color:var(--gov-blue-deep);
+  border-bottom:2px solid var(--gov-blue);
+  padding-bottom:8px;margin-bottom:20px;
+}
+.page-single h2{
+  font-size:1.05rem;color:var(--gov-blue-deep);
+  margin:28px 0 12px;
+}
+.page-single h3{
+  font-size:.92rem;color:var(--ink);
+  margin:20px 0 8px;
+}
+.page-single p{margin:8px 0;text-indent:2em}
+.page-single p.no-indent{text-indent:0}
+.page-single ul,.page-single ol{margin:8px 0 8px 2em}
+.page-single li{margin:4px 0}
+.page-single blockquote{
+  margin:12px 0;padding:10px 16px;
+  background:var(--gov-blue-wash);border-left:3px solid var(--gov-blue);
+  font-size:.88rem;color:var(--ink-soft);
+}
+
+/* ── case header ── */
+.case-header{
+  background:var(--paper);border:1px solid var(--line);
+  padding:20px 24px;margin-bottom:24px;
+}
+.case-header .case-no{
+  font-family:var(--mono);font-size:1.05rem;
+  color:var(--gov-blue-deep);font-weight:700;
+  margin-bottom:4px;
+}
+.case-header .case-status{
+  display:inline-block;margin-top:6px;
+}
+
+/* ── info table (case page) ── */
+.info-table{
+  width:100%;border-collapse:collapse;
+  margin:16px 0 24px;
+  background:var(--paper);border:1px solid var(--line);
+}
+.info-table th{
+  width:110px;padding:8px 12px;
+  font-size:.82rem;font-weight:600;color:var(--gov-blue-deep);
+  background:var(--gov-blue-wash);text-align:right;
+  border-bottom:1px solid var(--line-soft);
+}
+.info-table td{
+  padding:8px 12px;font-size:.84rem;
+  border-bottom:1px solid var(--line-soft);
+}
+
+/* ── content sections ── */
+.sec{
+  margin:20px 0;padding:16px 20px;
+  background:var(--paper);border:1px solid var(--line);
+}
+.sec h3{font-size:.92rem;color:var(--gov-blue-deep);margin-top:0;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line-soft)}
+.sec p{margin:6px 0}
+
+/* ── archive note ── */
+.arch-note{
+  margin-top:28px;padding:12px 16px;
+  background:var(--gov-blue-wash);
+  border:1px solid var(--line);
+  font-size:.78rem;color:var(--ink-faint);
+}
+
+/* ── rule list ── */
+.rule-list{counter-reset:rule}
+.rule-list li{counter-increment:rule;margin:10px 0;list-style:none}
+.rule-list li::before{
+  content:"第" counter(rule, cjk-ideographic) "条　";
+  font-weight:600;color:var(--gov-blue-deep);
+}
+
+/* ── footer ── */
+.site-ft{
+  background:var(--paper);border-top:1px solid var(--line);
+  padding:20px 0;margin-top:40px;
+}
+.ft-in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.ft-in a{font-size:.8rem;color:var(--gov-blue);text-decoration:none}
+.ft-in a:hover{text-decoration:underline}
+.ft-in .ft-copy{font-size:.75rem;color:var(--ink-faint);margin-left:auto}
+.ft-sep{color:var(--line);font-size:.8rem}
+
+/* ── no results ── */
+.no-results{
+  text-align:center;padding:40px 20px;
+  color:var(--ink-faint);font-size:.9rem;
+}
+
+/* ── responsive ── */
+@media(max-width:760px){
+  html{scroll-padding-top:14px}
+  .site-hd{position:static}
+  .wrap{padding:0 12px}
+  .hd-in{flex-direction:column;align-items:flex-start;gap:8px}
+  .hd-nav{margin-left:0}
+  .hd-nav a,.hd-nav .current{display:inline-flex;align-items:center;padding:5px 14px;font-size:.82rem;min-height:44px}
+  .services summary{padding:10px 12px;font-size:.9rem}
+  .ft-in a,.rec-table .col-link a{display:inline-flex;align-items:center;min-height:44px}
+  .filter-bar{padding:14px}
+  .filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .filter-row label:first-child{grid-column:1/-1}
+  .report-fields{display:block}
+  .filter-row input,.filter-row select,.services input,.services textarea{font-size:16px;min-height:44px}
+  .rec-table,.rec-table tbody{display:block}
+  .rec-table thead{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+  .rec-table tbody tr:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+  .rec-table td{padding:2px 0;border:0;font-size:.92rem}
+  .rec-table .col-summary{grid-column:1/-1;max-width:none}
+  .rec-table .col-link{text-align:right}
+  .info-table th{width:80px}
+  .page-single{padding:0 4px;overflow-wrap:anywhere}
+  .case-header{padding:12px 16px}
+  .sec{padding:12px 14px}
+}

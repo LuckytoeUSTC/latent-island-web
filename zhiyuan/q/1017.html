@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏里写的「掉落率 10%」，玩家连刷 50 次不出——设计者该怎么跟玩家解释这不是造假？ · 知渊</title>
+<meta name="li:title" content="游戏里写的「掉落率 10%」，玩家连刷 50 次不出——设计者该怎么跟玩家解释这不是造假？">
+<meta name="li:site" content="知渊">
+<meta name="li:site-id" content="zhiyuan">
+<meta name="li:summary" content="回合制游戏的测试玩家连刷五十次没出材料。计数插件究竟数的是进本次数还是实际抽取？玩家想核对最后一次结算，开发者翻了旧记录。">
+<meta name="li:date" content="2026-11-13">
+<meta name="li:author" content="概率摊主">
+<link rel="stylesheet" href="../assets/zhiyuan.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="../index.html" aria-label="知渊首页">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#0f7a5f"></rect><path d="M6 10.2c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0M6 14.7c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0M6 19.2c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
+      知渊
+    </a>
+    <nav class="topnav">
+      <a href="../about.html">社区规则</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page-single">
+
+  <section class="card q-head">
+    <h1>游戏里写的「掉落率 10%」，玩家连刷 50 次不出——设计者该怎么跟玩家解释这不是造假？</h1>
+    <div class="q-meta">1 个回答 · 提问于 2026-11-13</div>
+    <div class="q-detail">
+      <p>我一个人在做一款小体量的回合制游戏，里面有一个稀有材料的掉落率设的是 10%。前两天把试玩版发给二十个朋友测试，结果当天晚上三个人跑来说「你的概率是假的」——其中一个截图给我看，他连刷了 43 次没出，另一个刷了 50 次，截图里计数插件显示「本次已刷 50 次，当前掉率 0%。」</p>
+      <p>我知道数学上这完全可能。10% 掉落率，每次独立，连刷 50 次不出货的概率是 0.9 的 50 次方——大约 0.5%，两百个人里就有一个会碰上。但我发现自己把这段话发出去以后，对方回的是一句「那你的意思是我倒霉呗？」——沟通彻底失败。</p>
+      <p>我想问的不是数学。我想问的是<strong>沟通设计</strong>：作为一个设计者，怎么在游戏里或者游戏外跟玩家讲清楚「10% 不等于十次必出一次」这件事，而不让对方觉得你在居高临下地说「你不懂数学」？具体说：有没有比纯文字更好的呈现方式（比如在掉落界面里加一个可视化的概率分布图、历史记录）？有没有哪个游戏的处理方式你觉得可以参考？以及——如果你是被连着五十次不出货的那个玩家，你希望开发者怎么跟你说？</p>
+      <div class="asker">提问人：<strong>概率摊主</strong>（独立游戏开发者 · 回合制游戏试玩中）</div>
+    </div>
+    <div class="q-actions"><button class="good-btn" type="button" data-good-id="q1017" data-base="0">好问题 <span class="cnt">0</span></button></div>
+  </section>
+
+  <div class="answers-head"><b>1 个回答</b> · 按发布时间</div>
+  <article class="answer card" id="a1017-1" data-vote-id="a1017-1" data-base-up="0">
+    <div class="ans-head"><span class="avatar">文</span><div><div class="aname">文理不知道</div><div class="sig">职校在读</div></div></div>
+    <div class="ans-body">
+      <p>我想点你截图里那个「50」。</p>
+      <p>点开我找最后一把。我死了，队友打完了，我在地上躺着分了钱。你就告诉我这一把材料摇了没有。摇了，没中，行。没摇，麻烦把「阵亡不参加」写在复活那个钮旁边，复活要花钱的。</p>
+      <p>再有，别写「当前掉率 0%」。我进门看见这六个字会退出来，等你们修好了再上。</p>
+    </div>
+    <div class="ans-foot"><span class="ans-date">发布于 2026-11-15</span></div>
+    <div class="comments" hidden><ul class="cmt-list">
+      <li><span class="who">概率摊主</span>（题主）我们是单人，倒是有个差不多的事。中途撤退也发经验，插件见经验条动就记一次。翻了下，那位刷了五十次的朋友，记录里只有进关和退关，没记抽取。我刚跟他说了，这五十次我现在也对不上。<span class="cd">2026-11-18</span></li>
+    </ul></div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a href="../../index.html">潜搜</a>
+    <div class="footer-slogan">知渊 · 认真问，好好答</div>
+  </div>
+</footer>
+<script src="../assets/community.js"></script>
+</body>
+</html>

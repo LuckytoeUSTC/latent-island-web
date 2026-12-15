@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三个「显然」和一个不显然的世界——来自反例簿的头三页 · 灯下</title>
+<meta name="li:title" content="三个「显然」和一个不显然的世界——来自反例簿的头三页">
+<meta name="li:site" content="灯下">
+<meta name="li:site-id" content="dengxia">
+<meta name="li:summary" content="四项余弦的差商到底验了什么？一排面积总是 1 的三角形，怎么逐点趋于零？屏幕上亮出 0.683，算不算撞上了零概率事件？方叙白重算反例簿头三页，附初版勘误。">
+<meta name="li:date" content="2026-03-16">
+<meta name="li:author" content="方叙白">
+<link rel="stylesheet" href="../assets/dengxia.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="col">
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回灯下</a>
+  </div>
+</div>
+
+<header class="col article-head">
+  <div class="kicker">专栏 · 反例簿</div>
+  <h1>三个「显然」和一个不显然的世界——来自反例簿的头三页</h1>
+  <div class="article-meta">
+    <span>方叙白</span>
+    <span class="sep">|</span><span>2026-03-16 初发 · 2026-04-02 修订</span>
+    <span class="sep">|</span><span>约 8 分钟</span>
+    <span class="sep">|</span><span>前精算师 · 白沙区</span>
+  </div>
+</header>
+
+<main class="col article-body">
+
+  <p class="lede">二〇一五年给精算部的新人讲课，我在白板上写了「显然，如果概率密度连续，那么」。写到这里，回过身来喝水。我本来要往下写「期望就存在」。偏偏脑子里出来一个柯西分布，密度画出来比我那一手字好看得多，期望没有。</p>
+  <p>晚上把白板上没写完的那句话补齐，底下记上柯西。我的《反例小典》就这样开了张。A5 活页，按命题的首字母排。十一年下来，好处是随时能往里添，坏处是再也找不着头一页了。今天把三张抽出来，算本栏的头三页。</p>
+
+  <h2>一、「连续函数的图像是光滑的」——错</h2>
+
+  <p><strong>直觉：</strong>拿笔在纸上画一条不断开的线。你尽管画得毛一点。只消让我挑一小段，避开那些尖角，我总能在上面挑个地方安安稳稳地量一回斜率吧？</p>
+
+  <p>我还在纸上画过一排锯齿，齿越画越密，打算给自己找点麻烦。画完把直尺往两齿之间一搭。得，还是有一小段直的。</p>
+
+  <p>后来有人问我，你说的尖角，两边的坡度是不是各自算得出来？像绝对值函数在零点那样，左边负一，右边正一。我这才发觉，连两边各有一个坡度，也是我白拿的条件。</p>
+
+  <p><strong>反例：</strong>我本子上抄的是魏尔斯特拉斯函数的一种，角度用弧度：</p>
+
+  <div class="pull">f(x) = cos(x) + ½ cos(3x) + ¼ cos(9x) + ⅛ cos(27x) + …<br>即 f(x) = Σ (½)ⁿ cos(3ⁿ x)，n 从 0 开始。</div>
+
+  <p>先算截账的误差。余弦的绝对值顶多是 1，每往下一项，振幅减半。只抄四项，漏下的部分绝对值至多是 1/16 + 1/32 + … = 1/8。抄 n 项，至多漏 2<sup>1−n</sup>。这个数跟你挑的 x 没关系。所以级数一致收敛，每项又连续，和函数就处处连续。</p>
+
+  <p>它还<strong>处处没有有限导数</strong>。这笔账我得借用哈代关于魏尔斯特拉斯函数的定理：在这里，振幅比 1/2 乘频率比 3，得 3/2，大于 1，落在定理管的范围里。证明我讲不来。下表只算截下的四项，拿来画图。</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <caption>表 1 · 前四项，弧度制。末列用未舍入的数相加，各列分别四舍五入。</caption>
+      <thead><tr><th>x</th><th>cos(x)</th><th>½cos(3x)</th><th>¼cos(9x)</th><th>⅛cos(27x)</th><th>f₄(x)≈</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td class="num">1.00</td><td class="num">0.50</td><td class="num">0.25</td><td class="num">0.13</td><td class="num">1.88</td></tr>
+        <tr><td class="num">0.1</td><td class="num">1.00</td><td class="num">0.48</td><td class="num">0.16</td><td class="num">-0.11</td><td class="num">1.52</td></tr>
+        <tr><td class="num">0.2</td><td class="num">0.98</td><td class="num">0.41</td><td class="num">-0.06</td><td class="num">0.08</td><td class="num">1.42</td></tr>
+        <tr><td class="num">0.3</td><td class="num">0.96</td><td class="num">0.31</td><td class="num">-0.23</td><td class="num">-0.03</td><td class="num">1.01</td></tr>
+        <tr><td class="num">0.5</td><td class="num">0.88</td><td class="num">0.04</td><td class="num">-0.05</td><td class="num">0.07</td><td class="num">0.93</td></tr>
+        <tr><td class="num">1.0</td><td class="num">0.54</td><td class="num">-0.49</td><td class="num">-0.23</td><td class="num">-0.04</td><td class="num">-0.22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">验第一行：1 + 1/2 + 1/4 + 1/8 = 1.875。原级数在零点是 2，刚才那笔 1/8 的误差，在这里一分不差地用足了。</p>
+
+  <p><strong>读者的验证步骤（已订正）：</strong>别拿表上那两位小数相减。把四项和整个存进计算器，取 h = 0.0001，算 (f₄(x+h)−f₄(x))/h。x = 0.3 时约 −5.704，换成 0.5，约 −2.492。这两小段，头一段下坡更陡。到此停笔。</p>
+
+  <p>要查某处可不可导，得钉住同一个 x，让 h 从两边趋近零，看差商有没有同一个有限极限。这里我既换了地点，又换了函数。四项和处处可导，求多少次导都行。至于原级数，刚才那个 1/8 管的是高度，差商还得除以 h 呢。</p>
+
+  <h2>二、「逐点收敛就可以交换极限和积分」——错</h2>
+
+  <p>这一页背面有我自己加的一条批语：「总数得有个上限。」我还以为添了这条，先取极限再积分，跟先积分再取极限，两本账就该一样。好，索性把总数钉死在一块钱。</p>
+
+  <p><strong>反例（三角形尖峰序列）：</strong>在 [0,2] 区间上，定义函数序列 f_n(x) 如下：</p>
+
+  <div class="pull">
+    f_n(x) = n²·x，当 0 ≤ x ≤ 1/n；<br>
+    f_n(x) = 2n − n²·x，当 1/n &lt; x ≤ 2/n；<br>
+    f_n(x) = 0，当 2/n &lt; x ≤ 2。
+  </div>
+
+  <p>图像上，每个 f_n 是一个高为 n、底宽为 2/n 的等腰三角形，尖峰落在 x = 1/n。三角形的面积（积分）是 ½ × 底 × 高 = ½ × (2/n) × n = <strong>1</strong>。每一个 f_n 的积分都是 1。不管 n 多大，积分不变。</p>
+
+  <p>现在取极限 n→∞。对于任意一个固定的 x＞0，当 n 足够大时，1/n 和 2/n 都会小于 x——也就是说，三角形尖峰「扫过」了 x 之后，f_n(x) 就变成了 0，并且此后再也不变回非零值。因此对于<strong>每一个固定的正数 x</strong>，f_n(x) → 0。当 x = 0 时 f_n(0) = 0 对所有 n 成立。所以函数序列的<strong>逐点极限</strong>在 [0,2] 上处处为 0：</p>
+
+  <div class="pull">lim_{n→∞} f_n(x) = 0，对所有 x ∈ [0,2]。</div>
+
+  <p>于是：</p>
+
+  <div class="pull">
+    ∫₀² lim_{n→∞} f_n(x) dx = ∫₀² 0 dx = <strong>0</strong><br>
+    lim_{n→∞} ∫₀² f_n(x) dx = lim_{n→∞} 1 = <strong>1</strong>
+  </div>
+
+  <p><strong>两边的结果不相等。</strong>0 ≠ 1。逐点收敛不够，交换极限和积分失败了。</p>
+
+  <p><strong>出了什么问题？</strong>你说站在原地等，早晚能等到脚底下变平。我认。你要说哪天起整块地都平了，我就得领你去当天的 1/n 那里看。那座山比昨天还高。</p>
+
+  <p><strong>读者的验证步骤：</strong>取 n=5、10、20，面积依次是 1、1、1。固定 x=0.3，头一回还站在下坡上，f₅(0.3) = 10 − 25 × 0.3 = <strong>2.5</strong>。后两回右脚点已退到 0.2、0.1，读数才是 0、0。</p>
+
+  <p><strong>要补什么条件？</strong>在这段有限区间上，一致收敛就够。也可以另走一条路：找一个可积函数 g，几乎处处同时管住所有 |f_n|，再用勒贝格控制收敛定理。这里要是找得到，定理就会判积分趋于 0，跟咱们算出的那一排 1 打架。光说山高得没顶可不够，g 自己也可以没顶。你看 1/√x，在 (0,1] 上没有上界，积分才 2。</p>
+
+  <h2>三、「概率为零就是不可能」——错</h2>
+
+  <p>大二听概率论，老师说「概率是零，不能断定这件事不可能发生」。我在旁边批了四个字：「发生给我看。」这一笔足足跟了我三年。到后来写这页活页，我还真打算表演一回。下文有我表演砸了的地方。</p>
+
+  <p><strong>反例：</strong>样本空间就取 [0,1]。在上面均匀取点，意思是任何一个长度为 L 的子区间，取到其中的点的概率等于 L。先请把计算器搁下，用不着掷随机数。</p>
+
+  <p>在这个模型里——取到正好 x = 0.5 这个点的概率是多少？答案是 0。不是因为 0.5 不在这区间里（它显然在），而是因为一个单独的点长度为 0。事实上——<strong>取到任何一个特定数值的概率都是 0</strong>。不管取到的是 0.5、0.3719826…还是 1/π——每一个特定点，都是概率为零。</p>
+
+  <p>可「取到某个数」这件事，概率是 1。你要把这 1 拆开，写成所有单点的概率加起来，问题就来了。概率公理许给你的是<strong>可数</strong>可加性。区间里这么多点，排不成第一、第二、第三……这样一张点名册。</p>
+
+  <p>现在把计算器拿回来。屏幕亮出 0.683。你说，方某，我亲眼看见一桩零概率的事。初版我也是这么写的。我漏问了一句：屏幕一共给你看几位？</p>
+
+  <p><strong>读者的验证步骤：</strong>仍用上面的理想均匀模型，另装一块只肯四舍五入报三位小数的屏幕。凡是落在 [0.6825, 0.6835) 的数，都报 0.683。报这个数的概率是 0.6835 − 0.6825 = <strong>0.001</strong>。精确取到 0.683 才是零。真机器能吐出的数还只有有限多个，得另查它怎么抽。拿笔尖往纸上戳也不行，笔尖有宽度。</p>
+
+  <p><strong>修补后的正确表述：</strong>P(A)=0 说的是 A 的概率测度为零，推不出 A 是空集。反例只消把 {0.683} 这个非空的单点集交上去。反过来，把这个点从 [0,1] 里剔掉，剩下的集合概率仍是 1，却少了一位。两头都不用等机器替你作证。</p>
+
+  <h2>末了：反例为什么有用</h2>
+
+  <p>精算部的老同事听说我辞职回岛，在白沙租了间屋子做手写反例本，评价是「把命烧在雕虫小技上」。他要是看到第二页，恐怕还得加一句，二十五乘零点三都能算错。</p>
+
+  <p>其实我没乘。看见后两项都是零，顺手往前多写了一个。现在每逢表里有一长串相同的数，我先验头一个。</p>
+
+  <p>下一篇打算交一张两栏的表。左栏正态，右栏正态，合在一起偏不是二元正态。手里有个现成的办法，可人家验表时若顺手添一栏合计，我就得露馅。容我再想想。</p>
+
+  <div class="appendix">
+    <span class="ap-tag">作者附记 · 2026-03-16</span>
+    <p>要查第一节借来的结论，找 G. H. Hardy，<i>Weierstrass’s Non-Differentiable Function</i>（1916）。若看到余弦里比我这儿多一个 π，把横轴按比例缩放就对上了。</p>
+  </div>
+
+
+  <div class="appendix">
+    <span class="ap-tag">作者附记 · 2026-04-02 · 勘误</span>
+    <p>初版拿两处差商不同当作不可导的依据，我收回。f(x)=x² 的差商是 2x+h，同样步长，在这两处也差了 0.4。表一、三角形在 0.3 处的读数、屏幕上那三个小数位，一并改过。欠下的证明，我另换一条曲线用直尺做，从<a href="yan-buchulai.html#ruler">尺子上的整数</a>起步。那篇证的是高木函数，别拿去给四项余弦作保。——方叙白</p>
+  </div>
+
+</main>
+
+<footer class="col article-foot">
+  <div class="light-row">
+    <button class="btn-light" id="like-btn" data-slug="fanli-bu" type="button" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6C5.2 5.6 6 4.8 7 1z" fill="currentColor"/></svg>
+      <span id="like-label">点亮</span> · <span class="cnt" id="like-count">53</span>
+    </button>
+
+  </div>
+
+  <div class="author-card">
+    <div class="avatar">方</div>
+    <div class="ac-body">
+      <a class="ac-name" href="../u/fangxubai.html">方叙白</a>
+      <div class="ac-role">41 岁 · 前精算师 · 白沙区 · 专栏「反例簿」</div>
+      <p class="ac-why">给「显然」二字立档案。一个反例杀死一个命题，顺便记下直觉是怎么走偏的。</p>
+    </div>
+    <button class="btn-follow" id="follow-btn" data-slug="fangxubai" type="button">关注</button>
+  </div>
+
+
+  <nav class="pager">
+    <div class="prev"><span class="dir">上一篇</span><a href="jiaotaban.html">请给我一只「刚才变了」的脚踏板</a></div>
+    <div class="next"><span class="dir">下一篇</span><a href="yan-buchulai.html">我在「请读者验证」底下，留了一道验不出来的题</a></div>
+  </nav>
+</footer>
+
+<div class="col">
+  <div class="site-footer">
+    <div class="lamp-line">灯下 · 把话说完，再关灯。</div>
+    <div class="links"><a href="../about.html">关于灯下</a></div>
+    <div class="links"><a href="../../index.html">潜搜</a></div>
+
+  </div>
+</div>
+
+<script src="../assets/reading.js"></script>
+</body>
+</html>

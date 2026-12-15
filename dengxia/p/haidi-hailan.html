@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海底电缆：岛的阿喀琉斯之踵 · 灯下</title>
+<meta name="li:title" content="海底电缆：岛的阿喀琉斯之踵">
+<meta name="li:site" content="灯下">
+<meta name="li:site-id" content="dengxia">
+<meta name="li:summary" content="水利工程师陈砚秋复盘 12·30 全岛停电：复合缆为什么电与光同体、检修井是什么、黑启动怎么发生，以及他 2021 年写在可研报告里、如今应验的那句风险提示。附双路由、储能与分区黑启动的分条建议。">
+<meta name="li:date" content="2026-12-31">
+<meta name="li:author" content="陈砚秋">
+<link rel="stylesheet" href="../assets/dengxia.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="col">
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回灯下</a>
+  </div>
+</div>
+
+<header class="col article-head">
+  <div class="kicker">专栏 · 砚边工程笔记</div>
+  <h1>海底电缆：岛的阿喀琉斯之踵</h1>
+  <div class="article-meta">
+    <span>陈砚秋</span>
+    <span class="sep">|</span><span>2026-12-31</span>
+    <span class="sep">|</span><span>约 6 分钟</span>
+    <span class="sep">|</span><span>曾参与岛陆海缆综合工程可研</span>
+  </div>
+</header>
+
+<main class="col article-body">
+  <p class="lede">12 月 30 日 19 点 42 分，岭下，我家抽油烟机停了。手机信号满格，网页转圈。我第一反应是海上出了事。猜错了，出事的地方，人走着就能到。我参与过岛陆海缆综合工程的可研，分到手上的恰恰是那一段。</p>
+
+  <h2>一、一条缆，装着两样东西</h2>
+  <p>2021 年完工的岛陆海缆综合工程，是一条海底复合缆：同一根缆体里，既有输电的铜导体，也有通信的光纤单元，登陆点在东碇镇北的碇嘴。今天潜岛约六成电力从大陆送入，全岛的网络出口只有这一条。</p>
+  <p>当初比方案，合敷的好处很容易填进表里。敷设船按天计费，少跑一趟能省几天；礁盘、锚地、养殖区扣掉，剩下几条路由可报批；同一路由巡检，能合用几个作业窗口。三栏都有数。</p>
+  <p>轮到风险那一栏，不能把停电的概率乘上断网的概率。光纤单独坏一芯，电当然可以照送。可要是<strong>同一处</strong>损伤同时波及两者呢？两张图叠起来看，电力图和通信图上各有一条出岛线，到了碇嘴，两条线穿的是同一口井。</p>
+
+  <h2>二、检修井是什么</h2>
+  <p>海缆上了岸，不能直接拉到变电站。从海岸到陆上电缆之间，要有过渡：海缆段、接头、陆缆段，接头做在井里，人要能下去检修，这就是检修井，属于岸段工程。碇嘴到变电站一线，这样的井不止一口。</p>
+  <p>井是整条线路里最脆弱的部位之一：接头是绝缘的薄弱点，井里潮湿、可积水，又在同缆同沟的格局里——电和光在这一口井里靠得最近。官方口径说，12 月 30 日的故障就出在碇嘴岸段检修井内，输电与光纤同缆同沟受损。具体怎么起的故障，我不在现场，等调查报告，本文不猜。</p>
+
+  <h2>三、那一夜的时间线</h2>
+  <p>以下是按公开通报整理的骨架。我不在调度席上，个别先后只能精确到「当晚」。</p>
+  <div class="tbl-wrap">
+    <table class="data">
+      <caption>表 1 · 2026-12-30 至 12-31 停电事件时间线（据公开通报整理）</caption>
+      <thead><tr><th>时间</th><th>事件</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td class="num">12-30 19:42</td><td>全岛停电，网络同时中断</td><td>官方口径：碇嘴岸段检修井内故障，同缆同沟受损</td></tr>
+        <tr><td class="num">12-30 约 20:22</td><td>手机信号消失</td><td>基站蓄电池维持约 40 分钟</td></tr>
+        <tr><td class="num">12-30 当晚</td><td>老港冷库备用柴油机保住主要库容</td><td>东碇镇两户自养海产苗池缺氧受损，数额各执一词</td></tr>
+        <tr><td class="num">12-30 当晚</td><td>潜岛广播电台（调频）持续播音</td><td>自备柴油发电机，当夜全岛唯一还在说话的地方</td></tr>
+        <tr><td class="num">12-30 21:59</td><td>供电恢复</td><td>网内应急电源黑启动，历时 2 小时 17 分</td></tr>
+        <tr><td class="num">12-31</td><td>各处网络陆续恢复正常</td><td>部分高地小区二次供水约 15 时才恢复（晚间补录）</td></tr>
+        <tr><td class="num">12-31</td><td>市署宣布调查报告最迟 1 月中旬公布</td><td>公布前，网上的多种说法都只能算说法</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>今天上午在<a href="../../zhiyuan/q/1001.html">知渊答停电那道题</a>，有人追问可研到底删了什么。风险章节删的是「不可接受」四个字，单点失效这一项还在。下面第五节抄的是我另外交的校核意见，两份稿别混了。要核各处来电的先后，可对读<a href="../../jiaoshi/t/2001.html">礁石 2001 号主题</a>，发帖时刻与楼里报的时刻也得分开。</p>
+
+  <h2>四、黑启动：岛是怎么自己站起来的</h2>
+  <p>全网失电之后，没有「外面的电」可以指望，电网要靠能自启动的电源从零把电压建立起来，这个过程叫黑启动。它不是合一个闸，是一串有次序的动作：</p>
+  <ol>
+    <li>黑启动电源（柴油机、小机组）自启动，建立第一段母线的电压；</li>
+    <li>逐级充电：母线、主变一段一段送。变压器空载合闸有励磁涌流，送得太急会触发保护，反而把刚立起来的电压打回去，所以必须慢；</li>
+    <li>按预案顺序带负荷：水厂、医院、通信基站这类关键负荷优先，一般负荷靠后——负荷涌上来太快，频率会被拖垮；</li>
+    <li>扩大运行或等待与外来电（海缆修复后）同期并网。</li>
+  </ol>
+  <p>2 小时 17 分钟，对一次全岛黑启动不算慢，甚至可以说是顺利的。哪几台机组参与、带负荷的次序如何，通报不会写这么细，调查报告应当有。这里我只有公开信息加常识，边界说清楚。</p>
+
+  <h2>五、2021 年，我在报告里写过一句话</h2>
+  <p>可研阶段争过双路由：第二登陆点，或者至少岸段分沟。测算下来投资上浮可观，评审的意见是先保一期。我当时负责岸段工程部分，在校核意见里写了一段话，原样抄录：</p>
+  <blockquote>
+    <p>「本工程为全岛电力与通信之唯一通道。通道任一点失效，均应视为全岛性事件。建议岸段至少预留第二路由之土建条件，并于投运五年内完成复线必要性之复核。」</p>
+    <cite>——岛陆海缆综合工程可行性研究·岸段工程校核意见（2021），我个人存档件</cite>
+  </blockquote>
+  <p>五年之期就是今年。复核没有做，故障先来了。抄这段话不是为了证明我有先见：它当年没有拦住任何东西，评审通过后它就躺在档案里。写下来，只是让纸记得。工程上的风险提示大多是这样的命运——被阅读，被承认，被推迟。</p>
+
+  <h2>六、现在改，还来得及</h2>
+  <ol>
+    <li><strong>双路由，分两步走。</strong>岸段分沟便宜，先做：至少让井内、沟内的电与光不再物理同穴。第二条海缆或第二登陆点投资大，纳入下一个五年计划立项，同时把路由和廊道的审批条件先锁住——走廊是稀缺资源，今天不锁，五年后更贵。</li>
+    <li><strong>储能与黑启动电源。</strong>配置电网侧储能，容量以「撑住关键负荷走廊两小时」为度，不求全岛；各变电站常备自启动柴发并定期带载试验；黑启动预案每年实演一次，不是桌面推演，是真拉闸的那种。</li>
+    <li><strong>分区黑启动预案。</strong>把全岛分成若干微网分区——岚口主城、岭下工业、东碇、雾溪——每区有自己的启动顺序与关键负荷清单，清单落到开关编号。养殖区单列：东碇苗池那类负荷，增氧机应有应急电源配置指引和邻里互助名录，这次两户的损失，数额吵到现在没有定论，但「有没有预案」这件事不该吵。</li>
+    <li><strong>把话说完。</strong>检修井的巡检记录应在脱敏范围内公开可查；调查报告除了「故障」二字，应回答同沟为何同时受损、保护为何没有更早动作。岛民不需要被安抚，需要被告知。</li>
+  </ol>
+
+  <h2>七、顺带说说桥</h2>
+  <p>有人问，修桥不就多了一条路？我把公示图摊开，能顺着图从岚口开车到临屿，找不到第二根缆接到哪座站。前几天我在知渊提的偿债、渔业补偿和线位比选，三项意见都保留。今天多问这一项：桥上究竟预不预留走缆的地方？</p>
+
+  <p>冗余不性感。可研评审的时候，它永远第一个被砍。12 月 30 日晚上，全岛给它补了一课，学费是两小时十七分，加两户苗池，加一晚上没信号的三十多万人。调查报告出来，我会把本文第三节逐条对一遍；若我记错了什么，按灯下的规矩，只在下面的附记里改，正文不动。</p>
+
+  <div class="appendix">
+    <span class="ap-tag">作者附记 · 2026-12-31 晚</span>
+    <p>市署已宣布调查报告最迟 1 月中旬公布。附记占此一格：报告发布后，时间线（表 1）与第四节的推断以报告为准，出入之处在此更正，正文不改。另，有读者来问礁石上「人为破坏」的说法——我不评价动机论，我只认检修记录和保护动作数据，报告里没有的东西，我不替它编。</p>
+  </div>
+</main>
+
+<footer class="col article-foot">
+  <div class="light-row">
+    <button class="btn-light" id="like-btn" data-slug="haidi-hailan" type="button" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6C5.2 5.6 6 4.8 7 1z" fill="currentColor"/></svg>
+      <span id="like-label">点亮</span> · <span class="cnt" id="like-count">118</span>
+    </button>
+
+  </div>
+
+  <div class="author-card">
+    <div class="avatar">陈</div>
+    <div class="ac-body">
+      <a class="ac-name" href="../u/chenyanqiu.html">陈砚秋</a>
+      <div class="ac-role">46 岁 · 水利工程师 · 专栏「砚边工程笔记」</div>
+      <p class="ac-why">图纸会散，人会退休，风险不会自动消失。我把算过的东西写下来，算错的也写下来。</p>
+    </div>
+    <button class="btn-follow" id="follow-btn" data-slug="chenyanqiu" type="button">关注</button>
+  </div>
+
+
+  <nav class="pager">
+    <div class="prev"><span class="dir">上一篇</span><a href="yunji-chayuan.html">霜线以下的茶山：云脊山茶园冬季账本</a></div>
+    <div class="next"><span class="dir">下一篇</span><a href="dengta-sannian.html">灯塔三年</a></div>
+  </nav>
+</footer>
+
+<div class="col">
+  <div class="site-footer">
+    <div class="lamp-line">灯下 · 把话说完，再关灯。</div>
+    <div class="links"><a href="../about.html">关于灯下</a></div>
+    <div class="links"><a href="../../index.html">潜搜</a></div>
+
+  </div>
+</div>
+
+<script src="../assets/reading.js"></script>
+</body>
+</html>

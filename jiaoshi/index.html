@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页主题流 · 礁石</title>
+<meta name="li:title" content="首页主题流">
+<meta name="li:site" content="礁石论坛">
+<meta name="li:site-id" content="jiaoshi">
+<meta name="li:summary" content="礁石首页：停电追踪、大桥、渔汛鱼市、渡轮通勤等八个节点的最新主题流。发言消耗贝壳，回复不可编辑。">
+<meta name="li:date" content="2026-12-32">
+<meta name="li:author" content="礁石站务">
+<link rel="stylesheet" href="assets/jiaoshi.css">
+<link rel="stylesheet" href="../assets/frame.css">
+<script defer src="../assets/frame.js"></script>
+</head>
+<body>
+
+<header class="top"><div class="wrap topin">
+  <span class="logo"><span class="mark"></span><span class="word">礁石</span><span class="logo-sub">节点制岛屿论坛 · 发言有成本</span></span>
+  <nav class="nodenav">
+    <a href="go/tingdian.html">停电追踪</a><a href="go/daqiao.html">大桥</a><a href="go/yuxun.html">渔汛鱼市</a><a href="go/dulun.html">渡轮通勤</a><a href="go/gonggao.html">站务公告</a><a href="go/bangzhu.html">互助失物</a><a href="go/yexiao.html">夜宵地图</a><a href="go/xianliao.html">岛上闲聊</a>
+  </nav>
+  <div class="toplinks">
+    <a href="rules.html">版规</a>
+    <a href="favs.html">我的收藏</a>
+    <button class="btn-new" id="btn-newpost" aria-controls="newpost" aria-expanded="false" type="button">写帖子</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+  <div class="searchbar">
+    <input type="search" id="q" placeholder="搜索主题、节点或发帖人">
+    <span class="scount mono" id="scount">19 / 19 个主题</span>
+  </div>
+
+  <section class="box" id="newpost">
+    <h3>写帖子</h3>
+    <div class="boxin">
+      <div class="form-grid">
+        <div><label for="np-title">标题</label><input type="text" id="np-title" maxlength="80" placeholder="一句话说清楚要讨论什么"></div>
+        <div><label for="np-node">节点（每帖只属一个节点）</label>
+          <select id="np-node">
+            <option value="tingdian">停电追踪</option>
+            <option value="daqiao">大桥</option>
+            <option value="yuxun">渔汛鱼市</option>
+            <option value="dulun">渡轮通勤</option>
+            <option value="gonggao">站务公告</option>
+            <option value="bangzhu">互助失物</option>
+            <option value="yexiao">夜宵地图</option>
+            <option value="xianliao">岛上闲聊</option>
+          </select>
+        </div>
+        <div><label for="np-body">正文（50–400 字为宜）</label><textarea id="np-body" placeholder="把你知道的写具体：时间、地点、数字。猜测请标明是猜测。"></textarea></div>
+      </div>
+      <div class="formrow">
+        <button class="btn" id="np-send" type="button">发布主题</button>
+        <span class="draftmsg" id="np-msg" role="status"></span>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <main>
+      <section class="tlist">
+        <div class="tlist-head"><span>全部主题 · 按最后活动排序</span><span class="mono">2026-12-32 岁阑日</span></div>
+        <p id="no-topics" class="note" role="status" hidden>没有匹配的主题。换个词，或清空搜索框查看全部。</p>
+
+        <div class="trow" data-search="岁阑日末班渡轮 船上都是回家的人 渡轮通勤 阿缺">
+          <span class="t-count">8</span>
+          <a class="t-title" href="t/2018.html">岁阑日末班渡轮，船上都是回家的人</a>
+          <span class="node-tag">渡轮通勤</span>
+          <span class="tmeta"><b>阿缺</b> 发于 2026-12-32 19:58</span>
+          <span class="tmeta">最后回复 2026-12-32 23:58</span>
+        </div>
+
+        <div class="trow" data-search="寻物 岁阑夜市丢了一只红色保温袋 里面有账本 互助失物 谢贝壳">
+          <span class="t-count">6</span>
+          <a class="t-title" href="t/2019.html">[寻物] 岁阑夜市丢了一只红色保温袋，里面有账本</a>
+          <span class="lock-tag">已找回 · 帖不删</span>
+          <span class="node-tag">互助失物</span>
+          <span class="tmeta"><b>谢贝壳</b> 发于 2026-12-32 21:48</span>
+          <span class="tmeta">最后回复 2026-12-32 23:46</span>
+        </div>
+
+        <div class="trow" data-search="岁阑日 你家归账了没 归账 团圆 岛上闲聊 老碇不出海">
+          <span class="t-count">11</span>
+          <a class="t-title" href="t/2017.html">岁阑日，你家归账了没？</a>
+          <span class="node-tag">岛上闲聊</span>
+          <span class="tmeta"><b>老碇不出海</b> 发于 2026-12-32 11:20</span>
+          <span class="tmeta">最后回复 2026-12-32 23:30</span>
+        </div>
+
+        <div class="trow" data-search="岁阑夜市地图 v3 新增四摊 夜宵地图 半夜炖">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2015.html">岁阑夜市地图 v3，新增四摊</a>
+          <span class="node-tag">夜宵地图</span>
+          <span class="tmeta"><b>半夜炖</b> 发于 2026-12-32 11:30</span>
+          <span class="tmeta">最后回复 2026-12-32 21:40</span>
+        </div>
+
+        <div class="trow" data-search="岁阑假一天 职校生都在干嘛 岛上闲聊 文理不知道 梦境记录纸">
+          <span class="t-count">8</span>
+          <a class="t-title" href="t/2016.html">岁阑假一天，职校生都在干嘛</a>
+          <span class="node-tag">岛上闲聊</span>
+          <span class="tmeta"><b>文理不知道</b> 发于 2026-12-32 09:10</span>
+          <span class="tmeta">最后回复 2026-12-32 20:42</span>
+        </div>
+
+        <div class="trow" data-search="失物 老港夜市走丢一只灰白猫 叫蚝仔 互助失物 半夜炖">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2013.html">[失物] 老港夜市走丢一只灰白猫，叫蚝仔</a>
+          <span class="node-tag">互助失物</span>
+          <span class="tmeta"><b>半夜炖</b> 发于 2026-12-31 22:35</span>
+          <span class="tmeta">最后回复 2026-12-32 18:02</span>
+        </div>
+
+        <div class="trow" data-search="复盘一下通报 为什么一个检修井故障能放倒全岛 停电追踪 阿缺">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2002.html">复盘一下通报：为什么一个检修井故障能放倒全岛</a>
+          <span class="node-tag">停电追踪</span>
+          <span class="tmeta"><b>阿缺</b> 发于 2026-12-31 10:12</span>
+          <span class="tmeta">最后回复 2026-12-32 11:05</span>
+        </div>
+
+        <div class="trow" data-search="停电那晚你家的冰箱冰柜怎么办了 停电追踪 谢贝壳">
+          <span class="t-count">11</span>
+          <a class="t-title" href="t/2003.html">停电那晚你家的冰箱冰柜怎么办了？</a>
+          <span class="node-tag">停电追踪</span>
+          <span class="tmeta"><b>谢贝壳</b> 发于 2026-12-31 09:40</span>
+          <span class="tmeta">最后回复 2026-12-32 10:14</span>
+        </div>
+
+        <div class="trow" data-search="我反对大桥 但我更反对某些反对大桥的 大桥 老碇不出海">
+          <span class="t-count">17</span>
+          <a class="t-title" href="t/2005.html">我反对大桥，但我更反对某些反对大桥的</a>
+          <span class="node-tag">大桥</span>
+          <span class="tmeta"><b>老碇不出海</b> 发于 2026-12-26 20:05</span>
+          <span class="tmeta">最后回复 2026-12-31 23:12</span>
+        </div>
+
+        <div class="trow" data-search="带鱼涨了 30% 冷库和冷链到底卡在哪 渔汛鱼市 老碇不出海">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2007.html">带鱼涨了 30%，冷库和冷链到底卡在哪</a>
+          <span class="node-tag">渔汛鱼市</span>
+          <span class="tmeta"><b>老碇不出海</b> 发于 2026-12-27 18:02</span>
+          <span class="tmeta">最后回复 2026-12-31 21:08</span>
+        </div>
+
+        <div class="trow" data-search="冬季时刻表砍到 4 班 通勤党还活不活 渡轮通勤 文理不知道">
+          <span class="t-count">13</span>
+          <a class="t-title" href="t/2011.html">冬季时刻表砍到 4 班，通勤党还活不活</a>
+          <span class="node-tag">渡轮通勤</span>
+          <span class="tmeta"><b>文理不知道</b> 发于 2026-12-29 18:40</span>
+          <span class="tmeta">最后回复 2026-12-31 19:40</span>
+        </div>
+
+        <div class="trow" data-search="潜岛大桥环评二次公示 转载 项目部在线答复集中帖 站务公告 潜岛大桥项目部">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2004.html">潜岛大桥环评二次公示（转载+项目部在线答复集中帖）</a>
+          <span class="node-tag">站务公告</span>
+          <span class="tmeta"><b>潜岛大桥项目部</b> 发于 2026-12-25 10:00</span>
+          <span class="tmeta">最后回复 2026-12-31 17:26</span>
+        </div>
+
+        <div class="trow" data-search="岁阑日鱼市营业时间调整 站务公告 老碇不出海">
+          <span class="t-count">4</span>
+          <a class="t-title" href="t/2008.html">岁阑日鱼市营业时间调整</a>
+          <span class="node-tag">站务公告</span>
+          <span class="tmeta"><b>老碇不出海</b>（代渔业公会发） 发于 2026-12-30 10:15</span>
+          <span class="tmeta">最后回复 2026-12-31 08:47</span>
+        </div>
+
+        <div class="trow" data-search="12·30 停电实时追踪帖 本楼只允许附言 停电追踪 文理不知道">
+          <span class="t-count">27</span>
+          <a class="t-title" href="t/2001.html">12·30 停电实时追踪帖（本楼只允许附言）</a>
+          <span class="lock-tag">只允许附言</span>
+          <span class="node-tag">停电追踪</span>
+          <span class="tmeta"><b>文理不知道</b> 发于 2026-12-30 19:55</span>
+          <span class="tmeta">最后回复 2026-12-30 23:41</span>
+        </div>
+
+        <div class="trow" data-search="冬季海钓装备清单 大家来删掉没用的 渔汛鱼市 阿缺">
+          <span class="t-count">11</span>
+          <a class="t-title" href="t/2010.html">冬季海钓装备清单，大家来删掉没用的</a>
+          <span class="node-tag">渔汛鱼市</span>
+          <span class="tmeta"><b>阿缺</b> 发于 2026-12-24 12:10</span>
+          <span class="tmeta">最后回复 2026-12-30 12:40</span>
+        </div>
+
+        <div class="trow" data-search="12·28 停航日 我们在驾驶台看到的风浪 渡轮通勤 阿缺">
+          <span class="t-count">7</span>
+          <a class="t-title" href="t/2012.html">12·28 停航日，我们在驾驶台看到的风浪</a>
+          <span class="node-tag">渡轮通勤</span>
+          <span class="tmeta"><b>阿缺</b> 发于 2026-12-28 17:20</span>
+          <span class="tmeta">最后回复 2026-12-29 23:18</span>
+        </div>
+
+        <div class="trow" data-search="我爸出海四十年 今年开始教我看风 岛上闲聊 老碇不出海">
+          <span class="t-count">9</span>
+          <a class="t-title" href="t/2009.html">我爸出海四十年，今年开始教我看风</a>
+          <span class="node-tag">岛上闲聊</span>
+          <span class="tmeta"><b>老碇不出海</b> 发于 2026-12-22 19:30</span>
+          <span class="tmeta">最后回复 2026-12-28 21:15</span>
+        </div>
+
+        <div class="trow" data-search="螺洲冬候鸟同步调查数据出了 4132 只 大桥 阿缺">
+          <span class="t-count">7</span>
+          <a class="t-title" href="t/2006.html">螺洲冬候鸟同步调查数据出了：4132 只</a>
+          <span class="node-tag">大桥</span>
+          <span class="tmeta"><b>阿缺</b> 发于 2026-12-21 12:30</span>
+          <span class="tmeta">最后回复 2026-12-26 15:30</span>
+        </div>
+
+        <div class="trow" data-search="二手 公路车转让 去沧屿读书带不走 互助失物 文理不知道">
+          <span class="t-count">5</span>
+          <a class="t-title" href="t/2014.html">[二手] 公路车转让，去沧屿读书带不走</a>
+          <span class="node-tag">互助失物</span>
+          <span class="tmeta"><b>文理不知道</b> 发于 2026-12-23 20:15</span>
+          <span class="tmeta">最后回复 2026-12-25 22:47</span>
+        </div>
+
+      </section>
+    </main>
+
+    <aside class="side">
+      <section class="box">
+        <h3>版规 · 三句话说完</h3>
+        <div class="boxin">
+          <p>1. 每帖只属一个节点；发错会移，不会删。</p>
+          <p>2. 主题 5 分钟内可改，之后只能<b>附言</b>；回复永远不可编辑不可删除。</p>
+          <p>3. 「沙发」「顶」「路过」零信息量回复会被自动锁定。</p>
+        </div>
+      </section>
+
+      <section class="box">
+        <h3>贝壳</h3>
+        <div class="boxin">
+          <p>礁石的积分叫<b>贝壳</b>：发帖消耗 20 枚，回复消耗 5 枚——这 5 枚不是交给系统，是<b>转给楼主</b>，当作占用别人版面的租金。被感谢另有小额奖励。</p>
+          <p>设计初衷：让灌水有成本，让认真发帖的人有进账。</p>
+          
+        </div>
+      </section>
+
+      <section class="box" id="mydrafts-box">
+        <h3>我的草稿箱</h3>
+        <div class="boxin" id="mydrafts">
+          <p class="note">暂无草稿</p>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+
+<template id="own-topic">
+  <main class="wrap">
+    <div class="topic-head">
+      <h1></h1>
+      <div class="thead-meta mono"><span></span><span></span><span></span></div>
+      <div class="thead-meta"><span class="node-tag"></span></div>
+    </div>
+    <article class="floor op">
+      <div class="fnum">楼主</div>
+      <div class="fbody">
+        <div class="fhead"><span class="avatar mine">我</span><span class="uname">我</span><span class="op-tag">楼主</span><time></time></div>
+        <div class="fcontent mine-text"></div>
+        <div class="appendices"></div>
+        <div class="formrow">
+          <button class="btn ghost" id="edit-topic" type="button">修改正文</button>
+          <button class="btn ghost" id="append-topic" type="button">添加附言</button>
+        </div>
+        <div class="replyform" id="revision" hidden>
+          <h3><label for="revision-body"></label></h3>
+          <textarea id="revision-body"></textarea>
+          <div class="formrow">
+            <button class="btn" id="revision-send" type="button"></button>
+            <button class="btn ghost" id="revision-cancel" type="button">取消</button>
+            <span class="draftmsg" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+    <div class="replies-head">0 回复</div>
+    <section class="replyform" id="own-reply">
+      <h3><label for="replybox">回复本主题</label></h3>
+      <textarea id="replybox" placeholder="回复不可编辑、不可删除。"></textarea>
+      <div class="formrow">
+        <button class="btn" id="send-reply" type="button">回复</button>
+        <button class="btn ghost" id="cleardraft" type="button">清空草稿</button>
+        <span class="draftmsg" id="draftmsg" role="status"></span>
+      </div>
+    </section>
+  </main>
+</template>
+
+<footer class="foot"><div class="wrap">
+  <p>礁石 · 节点制岛屿论坛　<a href="../index.html">潜搜</a></p>
+</div></footer>
+
+<script src="../assets/search-core.js"></script>
+<script src="assets/jiaoshi.js"></script>
+</body>
+</html>

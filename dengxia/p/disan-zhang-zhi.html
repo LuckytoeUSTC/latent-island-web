@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两列都是正态，合计也是。请把第三张纸还给我 · 灯下</title>
+<meta name="li:title" content="两列都是正态，合计也是。请把第三张纸还给我">
+<meta name="li:site" content="灯下">
+<meta name="li:site-id" content="dengxia">
+<meta name="li:summary" content="从三个独立的正态数里挑两个填表。两列各自的分布、相关系数，连逐行合计的分布都和独立抽取一样。可问一句右栏有几回比左栏大，答案从一半变成了三分之二。">
+<meta name="li:date" content="2026-12-06">
+<meta name="li:author" content="方叙白">
+<link rel="stylesheet" href="../assets/dengxia.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="col">
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回灯下</a>
+  </div>
+</div>
+
+<header class="col article-head">
+  <div class="kicker">专栏 · 反例簿</div>
+  <h1>两列都是正态，合计也是。请把第三张纸还给我</h1>
+  <div class="article-meta">
+    <span>方叙白</span>
+    <span class="sep">|</span><span>2026-12-06</span>
+    <span class="sep">|</span><span>约 5 分钟</span>
+    <span class="sep">|</span><span>前精算师 · 白沙区</span>
+  </div>
+</header>
+
+<main class="col article-body">
+<p>我在<a href="fanli-bu.html">反例簿头三页</a>末尾开了张支票，说下一篇写两个正态随机变量，凑到一块儿却不是二元正态。中间叫我插了好几页。今天来兑。</p>
+<p>最省纸的办法我早有了。抽一个标准正态数，填进左栏。另掷一枚公平硬币，正面，右栏照抄；反面，右栏改个正负号再抄。正态曲线左右对称，右栏也就交代过去了。两栏一加，有一半的机会得零，另一半得左栏的两倍。哪有这么一条正态曲线，肚子正中间钉着半斤秤砣。</p>
+<p>读者要问，凭什么非得把两栏加起来看？照二元正态的定义，你随便报两个常数，各乘一栏再相加，得数都该是正态。方差为零、次次得同一个数的情形也算进去。上面那个合计，有时是零，有时又不是，连这条宽限也用不上。</p>
+<p>我不大喜欢这个例子。以前在公司，我若拿这种表去蒙人，第一关就过不了。人家要看合计。</p>
+<p>我想交一张<strong>连合计也对</strong>的。</p>
+<h2>一行费三张纸</h2>
+<p>预备三张小纸，背面先写好甲乙丙。各自在正面填一个数，三个数独立地从同一个标准正态分布里抽，均值零，方差一。照正面的数从小到大排好。打平的概率是零，真要定个章程，打平按背面的甲乙丙排。</p>
+<p>从三张里等机会抽一张填左栏。右栏抄它右手边的邻居。抽到最右边，就绕回来抄最左边。剩下一张还我。下一行三张全换新的，重新来过。</p>
+<p>譬如排出来是 −1.2、0.3、0.8。你能交给我三种填法：</p>
+<blockquote><p>−1.2　→　0.3<br>　0.3　→　0.8<br>　0.8　→　−1.2</p></blockquote>
+<p>这几个小数是随手写来认座位的，往下算用的仍是没唱过数、没取过整的原件。</p>
+<p>左栏当然没毛病。右栏呢？你的手指在左栏那边挨个儿点过去，右栏也恰好把三张纸各点了一遍。哪怕三个数已经摊在你眼前，每张纸进右栏的机会仍是三分之一。两栏各自看，都是标准正态。</p>
+<h2>请翻过来看背面</h2>
+<p>我当初算到这里，把最小的两个数加起来，打算先求它们的和的分布。写了大半页，连积分的上下限都有点拿不准。其实我只消问，收回来的那张，背面写着什么？</p>
+<p>甲乙丙，各三分之一。无论正面写着什么，都是各三分之一。因为你选定左栏以后，右边一张归右栏，再右边一张归我。转一圈，我也把三张纸各拿了一回。</p>
+<p>所以单算合计，尽可以<strong>先闭着眼从甲乙丙里抽走一张，再把余下两张相加</strong>。抽走甲，剩下乙丙两个独立的标准正态数；抽走乙，剩下甲丙；抽走丙，剩下甲乙。哪一笔都是均值零、方差二的正态分布。这里借了条老规矩，独立正态数相加仍是正态，方差相加。</p>
+<p>这一步我得把「单算合计」几个字描粗些。余下两张哪张在左、哪张在右，还得看我拿走的那张。比方剩 0.3 和 0.8。我拿走的是 −1.2，你得把 0.3 写在左边。要是我拿走的是 0.5 呢？请把刚才那圈再走一遍。左边得填 0.8。</p>
+<p>有人验表还要验一个相关系数。两栏叫 X、Y。合计的方差是二，拆开来是：</p>
+<blockquote><p>2 = 1 + 1 + 2 × Cov(X, Y)。</p></blockquote>
+<p>协方差零。两栏标准差都是一，相关系数也零。跟两栏各抽各的，一样。</p>
+<h2>我把减号打反了</h2>
+<p>我查这类表有个习惯，先在最右头另开一栏，栏头写「多报」。左边是核准数，右边是报来的数。多报一块，这一栏就得是正一，少报一块，负一。也就是 D = Y − X。</p>
+<p>回头看那三支箭。两支上坡，一支下坡。换任何三个互不相等的数来，都是两支上坡，一支下坡。于是：</p>
+<blockquote><p>P(D &gt; 0) = 2/3。</p></blockquote>
+<p>D 的均值却是零，方差是 1 + 1 − 2 × 0 = 2。它要是正态的，左右各占一半，怎么会有三分之二跑到右面去了？这个减号一打，二元正态便交不了卷了。</p>
+<p>写到这里才发现，手边这张草表的「多报」栏，头一行赫然是负一块五。我打成了左减右。照这张错表，正数只占三分之一，照样交不了卷。我把两张并排放了半天。</p>
+<p>从前经手过两种查账的活儿。一种是右栏多报了多少，凡多报的，把多出来的钱一笔笔加起来。另一种是多报了几笔，每笔寄一封信。照这张表，若我把左右两栏整个对调，按每封同价估，平均邮费就减了半。那笔多报的钱呢？</p>
+<p>拿刚才那三张纸算。往上走，第一步一块五，第二步五毛，合两块。往下走，一步两块。三种走法等机会，每行摊到的多报款，调换前后都是两块钱除以三。换别的三个数，小的到中的，中的到大的，加起来总是小的到大的。这里是借差额讲钱，正态数本身有负有正，别拿它当报销金额。</p>
+<p>这回连第三张纸也用不着。拿任何一本实账，若两栏总数相等，左边多的部分和右边多的部分，加出来必定一样。至于信该买多少张邮票，劳驾，把原来逐行的那本再给我看一下。</p>
+</main>
+
+<footer class="col article-foot">
+  <div class="light-row">
+    <button class="btn-light" id="like-btn" data-slug="disan-zhang-zhi" type="button" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6C5.2 5.6 6 4.8 7 1z" fill="currentColor"/></svg>
+      <span id="like-label">点亮</span> · <span class="cnt" id="like-count">0</span>
+    </button>
+  </div>
+
+  <div class="author-card">
+    <div class="avatar">方</div>
+    <div class="ac-body">
+      <a class="ac-name" href="../u/fangxubai.html">方叙白</a>
+      <div class="ac-role">41 岁 · 前精算师 · 白沙区 · 专栏「反例簿」</div>
+      <p class="ac-why">给「显然」二字立档案。一个反例杀死一个命题，顺便记下直觉是怎么走偏的。</p>
+    </div>
+    <button class="btn-follow" id="follow-btn" data-slug="fangxubai" type="button">关注</button>
+  </div>
+
+
+  <nav class="pager">
+    <div class="prev"><span class="dir">上一篇</span><a href="nanping-caidi.html">爷爷晒盐，我洗盐：南屏盐田上的种菜账</a></div>
+    <div class="next"><span class="dir">下一篇</span><a href="di-shiqi-ye.html">第十七页右下角，请留给一个人的手</a></div>
+  </nav>
+</footer>
+
+<div class="col">
+  <div class="site-footer">
+    <div class="lamp-line">灯下 · 把话说完，再关灯。</div>
+    <div class="links"><a href="../about.html">关于灯下</a></div>
+    <div class="links"><a href="../../index.html">潜搜</a></div>
+  </div>
+</div>
+
+<script src="../assets/reading.js"></script>
+</body>
+</html>

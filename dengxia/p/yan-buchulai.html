@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我在「请读者验证」底下，留了一道验不出来的题 · 灯下</title>
+<meta name="li:title" content="我在「请读者验证」底下，留了一道验不出来的题">
+<meta name="li:site" content="灯下">
+<meta name="li:site-id" content="dengxia">
+<meta name="li:summary" content="收回初版第一张表下的验证题：两处有限差商不同证不了不可导，x² 就是反例，四项余弦本身处处可导。另换一个例子，拿直尺证明高木函数处处不可导：二分格上相邻两次斜率永远差整整一个单位，附一道 x=1/3 真能验的题。">
+<meta name="li:date" content="2026-04-01">
+<meta name="li:author" content="方叙白">
+<link rel="stylesheet" href="../assets/dengxia.css">
+<link rel="stylesheet" href="../../assets/frame.css">
+<script defer src="../../assets/frame.js"></script>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="col">
+  <div class="topbar">
+    <a class="back" href="../index.html">← 返回灯下</a>
+  </div>
+</div>
+
+<header class="col article-head">
+  <div class="kicker">专栏 · 反例簿</div>
+  <h1>我在「请读者验证」底下，留了一道验不出来的题</h1>
+  <div class="article-meta">
+    <span>方叙白</span>
+    <span class="sep">|</span><span>2026-04-01</span>
+    <span class="sep">|</span><span>约 4 分钟</span>
+    <span class="sep">|</span><span>前精算师 · 白沙区</span>
+  </div>
+</header>
+
+<main class="col article-body">
+<p>请手头有《三个「显然」和一个不显然的世界》初版的读者，翻到第一张表下面。我叫你算四项余弦加起来的差商，在 0.3 附近算一次，在 0.5 附近再算一次。两处的数很不像。我还颇有把握地告诉你，这就是不可导在图像上的意思。</p>
+  <p>这段话我得收回来。白费你计算器的电了。</p>
+  <p>拿个最老实的函数 f(x) = x²。差商是 ((x+h)²−x²)/h = 2x+h。在 0.3 和 0.5 两处算，差了整整 0.4。你要嫌差得少，就把函数乘上一万。可它哪里不可导了？</p>
+  <p>更糟的是，我让你算的那四项余弦，随便你求多少次导数，都求得出来。原来的无穷级数确实处处不可导。拿截下来的四项，在两个不同的地方各算一下，连证明的边都没摸到。</p>
+  <p>有人会说，方某你又要说工具箱到头了。今天不说了。换一条曲线，答应你的事我补做一遍。只用直尺。</p>
+  <h2 id="ruler">把尺子上的整数留下</h2><p>数轴上拿一个数 t，量它到最近那个整数的距离，记作 d(t)。譬如 d(0.8) = 0.2，d(1.3) = 0.3。把图画出来，从 0 到 1 是一顶三角帐篷，顶高半个单位。往两边照抄。</p>
+  <p>再画一行，横竖各缩成一半，得到 d(2x)/2。底宽一半，高也一半，两面坡的斜率仍旧是 +1 和 −1。第三行再各缩一半。往下没完没了地画。最后把同一处的高度加起来：</p>
+  <blockquote>T(x) = d(x) + d(2x)/2 + d(4x)/4 + d(8x)/8 + ……</blockquote><p>这条曲线叫高木函数。我第一次见它，最喜欢的一点是，画到半截，竟有些地方可以把答案用钢笔描死，以后再也不改。</p>
+  <p>譬如 x = 3/8。前三行给 3/8、1/8、1/8，合计 5/8。第四行起，8x、16x、32x……全是整数，往后再添一万行，高度也不动了。</p>
+  <p>先把连续这笔账结清。加完前 n 行，剩下各行的最高点全加起来也只有 1/2ⁿ。你说，想把高度的起伏压在千分之一以内。我就先画十二行，尾巴在任何地方都落在 0 和 1/4096 之间。前十二行每行走一小段，升降都不超过你横着走的距离。你横着走不到两万分之一，十二行合计最多变 12/20000，再加上尾巴的差，也不到千分之一。换个更苛刻的要求，多画几行，步子再收小些就行。</p>
+  <h2>在同一个地方算，一直算下去</h2><p>现在请你随手在 [0,1) 里点一个 x。别告诉我点在哪儿。</p>
+  <p>把一尺长的横轴平分成 2ⁿ 格，找出你那一点所在的小格，记左右两端为 a、b。要是正落在格线上，就拿它右边那格。量这两端的连线斜率：</p>
+  <blockquote>Sₙ = (T(b)−T(a))/(b−a)。</blockquote><p>格子的两端都是整数除以 2ⁿ，所以跟刚才的 3/8 一样，只算前 n 行就够。再仔细看，这 n 行帐篷的顶和脚都在格线上，没有一个落在格子内部。各行在这小格里都是直的，每行给斜率添个 +1 或 −1。</p>
+  <p>把这一格从中间再劈开，留住有你那个点的半格。前 n 行的坡度一个也没变。新算进来的一行，恰好在原来这格里搭了一整顶帐篷。你取左半边就加一，取右半边就减一。</p>
+  <p>这下抓住了。无论你点在哪里，<strong>相邻两次算出的斜率，永远差整整一个单位</strong>。它们没法趋近同一个有限的数。</p>
+  <p>补一道这回真能验的题。取 x = 1/3。第一刀它在左边，第二刀在右边，第三刀又在左边。怎么知道往后也如此？把留下的半格放大到一尺，点在新尺子上的位置就从三分之一变成三分之二，再下一回又回到三分之一。斜率因此是 1、0、1、0……两头的高度都能按前面说的办法直接算。拿这串数对一对，看尺子拿反了没有。</p>
+  <p>到这里还欠半步。你要是说，方某，导数是从 x 出发算的，你拿格子两头算，怎么混过去了？</p>
+  <p>好。倘若 x 处有有限导数 L，从左端到 x 的斜率和从 x 到右端的斜率，在格子足够细时，都得离 L 很近。整格的斜率是这两个数按左右两段长度做的加权平均，夹在两者中间。要是 x 就是左端，直接看右边那段就行。总之 Sₙ 也得趋近 L。跟上面差一个单位那件事打架。证完。别的区间照搬，整幅图每隔一个单位重复一次。</p>
+  <p>三月那张表我得回去改。自己这份手抄的，原想拿今天这张盖上去，两个孔都打好了。三十岁那位不肯。他说他那年给新人出题，最费事的就是编一份像模像样的错解。好容易有一份现成的，凭什么涂了他的？</p>
+  <p>行。错解朝外，翻过去才看见这把尺子。</p>
+</main>
+
+<footer class="col article-foot">
+  <div class="light-row">
+    <button class="btn-light" id="like-btn" data-slug="yan-buchulai" type="button" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c2 3 4 4.5 4 7a4 4 0 0 1-8 0c0-1.5.7-2.6 1.6-3.6C5.2 5.6 6 4.8 7 1z" fill="currentColor"/></svg>
+      <span id="like-label">点亮</span> · <span class="cnt" id="like-count">28</span>
+    </button>
+  </div>
+
+  <div class="author-card">
+    <div class="avatar">方</div>
+    <div class="ac-body">
+      <a class="ac-name" href="../u/fangxubai.html">方叙白</a>
+      <div class="ac-role">41 岁 · 前精算师 · 白沙区 · 专栏「反例簿」</div>
+      <p class="ac-why">给「显然」二字立档案。一个反例杀死一个命题，顺便记下直觉是怎么走偏的。</p>
+    </div>
+    <button class="btn-follow" id="follow-btn" data-slug="fangxubai" type="button">关注</button>
+  </div>
+
+
+  <nav class="pager">
+    <div class="prev"><span class="dir">上一篇</span><a href="fanli-bu.html">三个「显然」和一个不显然的世界——来自反例簿的头三页</a></div>
+    <div class="next"><span class="dir">下一篇</span><a href="diyin-zoulang.html">听低音请到走廊来</a></div>
+  </nav>
+</footer>
+
+<div class="col">
+  <div class="site-footer">
+    <div class="lamp-line">灯下 · 把话说完，再关灯。</div>
+    <div class="links"><a href="../about.html">关于灯下</a></div>
+    <div class="links"><a href="../../index.html">潜搜</a></div>
+  </div>
+</div>
+
+<script src="../assets/reading.js"></script>
+</body>
+</html>

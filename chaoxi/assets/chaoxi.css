@@ -1,0 +1,95 @@
+/* 潮汐台 · 仪器风深色样式 */
+:root {
+  --sea-deep: #0d1b2a;
+  --sea-panel: #12263a;
+  --sea-line: #1e3a55;
+  --sea-cyan: #4cc9c0;
+  --sea-ink: #dce8f2;
+  --sea-gray: #8aa4bd;
+  --sea-warn: #e8b34c;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(1200px 500px at 50% -100px, #14304a 0%, var(--sea-deep) 60%);
+  color: var(--sea-ink);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a { color: var(--sea-cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 70px; }
+
+header.masthead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+header.masthead h1 { font-size: 26px; letter-spacing: .1em; }
+header.masthead .tag { color: var(--sea-gray); font-size: 13px; letter-spacing: .05em; }
+.masthead-line { border-bottom: 1px solid var(--sea-line); padding-bottom: 14px; margin-bottom: 22px; }
+
+.controls {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  background: var(--sea-panel); border: 1px solid var(--sea-line); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 18px;
+}
+.controls label { color: var(--sea-gray); font-size: 13px; margin-right: 2px; }
+.controls select, .controls button {
+  font-family: var(--mono); font-size: 14px; color: var(--sea-ink);
+  background: #0e2033; border: 1px solid var(--sea-line); border-radius: 6px; padding: 6px 10px;
+}
+.controls select:focus { outline: 1px solid var(--sea-cyan); }
+.controls button { cursor: pointer; }
+.controls button:hover { border-color: var(--sea-cyan); color: var(--sea-cyan); }
+.controls .today-flag { margin-left: auto; color: var(--sea-warn); font-size: 12.5px; font-family: var(--mono); }
+
+.layout { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+.panel {
+  background: var(--sea-panel); border: 1px solid var(--sea-line); border-radius: 10px;
+  padding: 16px;
+}
+.panel h2 {
+  font-size: 13px; color: var(--sea-gray); letter-spacing: .18em; font-weight: 600;
+  border-bottom: 1px dashed var(--sea-line); padding-bottom: 8px; margin-bottom: 12px;
+}
+#curve { width: 100%; height: 300px; display: block; }
+.curve-note { color: var(--sea-gray); font-size: 12px; margin-top: 8px; font-family: var(--mono); }
+
+table.tides { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; }
+table.tides th, table.tides td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--sea-line); }
+table.tides th { color: var(--sea-gray); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
+table.tides td.high { color: var(--sea-cyan); }
+table.tides td.low { color: var(--sea-warn); }
+.tide-range { color: var(--sea-gray); font-size: 12.5px; margin-top: 8px; font-family: var(--mono); }
+
+.tip {
+  border-left: 3px solid var(--sea-warn); background: rgba(232,179,76,.08);
+  padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 13.5px; margin-top: 14px;
+}
+.tip b { color: var(--sea-warn); }
+
+.moon-row { display: flex; gap: 14px; align-items: center; }
+.moon-meta { font-size: 13px; color: var(--sea-gray); }
+.moon-meta .name { color: var(--sea-ink); font-size: 15px; display: block; margin-bottom: 2px; }
+.moon-note { color: var(--sea-gray); font-size: 12.5px; margin-top: 10px; border-top: 1px dashed var(--sea-line); padding-top: 8px; }
+
+footer.sitefoot {
+  margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--sea-line);
+  color: var(--sea-gray); font-size: 13px; display: flex; gap: 18px; flex-wrap: wrap;
+}
+
+.doc { max-width: 720px; }
+.doc h2 { font-size: 18px; margin: 26px 0 10px; color: var(--sea-ink); }
+.doc p { margin-bottom: 12px; color: #c4d4e3; }
+.doc ul { margin: 0 0 14px 1.4em; color: #c4d4e3; }
+.doc li { margin-bottom: 6px; }
+.doc code { font-family: var(--mono); background: #0e2033; border: 1px solid var(--sea-line); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+.doc table.cons { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; margin: 10px 0 18px; }
+.doc table.cons th, .doc table.cons td { border: 1px solid var(--sea-line); padding: 6px 8px; text-align: right; }
+.doc table.cons th { color: var(--sea-gray); font-weight: 500; }
+.doc table.cons td:first-child, .doc table.cons th:first-child { text-align: left; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .doc table.cons {display:block;overflow-x:auto;white-space:nowrap}
+  #curve { height: 240px; }
+}
