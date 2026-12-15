@@ -141,3 +141,14 @@
     });
   });
 })();
+
+document.querySelectorAll('.compare').forEach(group => {
+  const buttons = group.querySelectorAll('button');
+  const readings = group.querySelectorAll('.reading');
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach((other, j) => {
+      other.setAttribute('aria-pressed', String(i === j));
+      readings[j].hidden = i !== j;
+    });
+  }));
+});
