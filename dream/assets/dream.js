@@ -1,14 +1,5 @@
 /* 赓澜社 · 社内资料室 */
 (function () {
-  // A cached pre-GL document can still request the current script. Replace it once, preserving the fragment.
-  if (!document.querySelector('.stamp b')) {
-    const url = new URL(location.href);
-    if (url.searchParams.get('v') !== 'gl03r2') {
-      url.searchParams.set('v', 'gl03r2');
-      location.replace(url.href);
-    }
-    return;
-  }
   var form = document.getElementById('pull-form');
   if (form) {
     var table = document.getElementById('dir-table');
