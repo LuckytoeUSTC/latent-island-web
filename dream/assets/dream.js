@@ -48,7 +48,7 @@
         result.textContent = found.length ? '查到 ' + found.length + ' 个编号，请点选：' : '资料室未录此号。';
         found.forEach(function (id) {
           var link = document.createElement('a');
-          link.href = (table ? '' : 'dang/index.html?v=gl03r2') + '#r-' + id;
+          link.href = (table ? '' : 'dang/index.html') + '#r-' + id;
           link.textContent = '赓录字〔' + id.slice(0, 4) + '〕第' + id.slice(5) + '号';
           result.appendChild(link);
         });
@@ -66,7 +66,7 @@
       var found = matches(query);
       if (!found.length) { result.textContent = '资料室未录此号。'; return; }
       var hash = found.length > 1 ? '#pull-' + query : '#r-' + found[0];
-      if (found.length === 1 && !table) location.href = 'dang/index.html?v=gl03r2' + hash;
+      if (found.length === 1 && !table) location.href = 'dang/index.html' + hash;
       else if (hash === location.hash) show();
       else location.hash = hash;
     });

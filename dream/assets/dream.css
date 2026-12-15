@@ -236,7 +236,7 @@ td.num{font-variant-numeric:tabular-nums}
  .mast-sub{display:none!important}
  .mast-nav{gap:0}
  html .li-head .mast-nav{justify-content:space-between}
- html .li-head .mast-nav a{padding:7px 2px;font-size:14px}
+ html .li-head .mast-nav a{padding:8px 0;font-size:clamp(13px,4vw,15px);letter-spacing:0}
  html .li-head .mast,html .li-head:has(.mast)+.wrap,html .li-foot .foot:has(>span){padding-inline:16px}
  html .li-head .mast .stamp{display:flex;font-size:12px;gap:8px}
  .stamp b{padding-left:8px;font-size:12px}
