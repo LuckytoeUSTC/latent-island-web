@@ -238,7 +238,7 @@ document.querySelectorAll('.compare').forEach(group => {
       const count = Math.ceil(b.height / Math.min(150, height*.36));
       for (let j=0; j<count; j++) {
         parts.push({el, fixed, y:y+(j+.5)*b.height/count,
-          left:b.left, right:b.right, n:j, count, h:b.height/count});
+          left:b.left, right:b.right, a:100*j/count, b:100*(j+1)/count, h:b.height/count});
       }
     }
     add(head.querySelector('.mast-top'),true);
@@ -247,7 +247,19 @@ document.querySelectorAll('.compare').forEach(group => {
       if (el.matches('ul,ol') && getComputedStyle(el).display !== 'grid') {
         for (const li of el.children) add(li);
       } else if (el.matches('table')) {
+        // Collapsed rules are painted by the table. Clip its surface at each row boundary.
+        const table=el.getBoundingClientRect();
+        const first=parts.length;
         for (const row of el.rows) add(row);
+        let top=0;
+        for (let i=first;i<parts.length;i++) {
+          const part=parts[i];
+          const bottom=part.y-scrollY+part.h/2-table.top;
+          part.el=el;
+          part.a=top;
+          part.b=i===parts.length-1 ? 100 : Math.min(100,100*(bottom+1)/table.height);
+          top=part.b;
+        }
       } else add(el);
     }
     add(foot.querySelector('footer'),true);
@@ -323,7 +335,7 @@ document.querySelectorAll('.compare').forEach(group => {
         const elapsed=clock-480;
         while(index<parts.length && elapsed>=parts[index].start+parts[index].duration) {
           const done=parts[index++];
-          const cut=100*(done.n+1)/done.count;
+          const cut=done.b;
           style(done.el,{clipPath:'inset('+cut+'% 0 0 0)'});
           if(index===2)style(head,{visibility:'hidden'});
           if(index===parts.length-1)style(main,{visibility:'hidden'});
@@ -349,7 +361,7 @@ document.querySelectorAll('.compare').forEach(group => {
           y=Math.max(safe,Math.min(height-safe,y+Math.sin(t*Math.PI*4)*size*.046));
           angle=(p.dir===1?Math.PI*(1-arc):Math.PI*arc)+.085*Math.sin(t*12);
           if(!index)angle=0;
-          const a=100*p.n/p.count,b=100*(p.n+1)/p.count;
+          const {a,b}=p;
           // The cut follows the jaws, with a curved bite inside this strip only.
           const cut = offset => (p.dir>0 ? offset : 100-offset);
           const point = (dx,dy) => cut(dx)+'% '+dy+'%';
